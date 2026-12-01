@@ -1,0 +1,10 @@
+Completed the five-condition, five-seed audit on `mini`. All **11 tests** and the invariant checks for all **25 runs** passed.
+
+- **Independent state and feedback.** All 14 final systems with autonomous pairs responded to a phase intervention at fixed base coordinates and to removal of explicit feedback into \(J\). The slaved control’s held-out unexplained variance was at most \(1.09\times10^{-8}\).
+- **Conservation and protection.** The selecting arms pruned 186 candidates. Maximum squared-norm drift was \(6.62\times10^{-14}\). The worst protected-core trajectory and predictor errors were \(7.11\times10^{-15}\) and \(6.88\times10^{-15}\).
+- **New dynamics.** The extended half-timestep check supported sustained positive growth in 5 unpruned, 4 frozen-grammar, and 1 evolving-grammar seed. Two evolving-grammar seeds showed persistent frontier frequencies consistent with quasiperiodicity. These are finite-time findings.
+- **Grammar and discovery.** The evolving grammar retained **6/100** proposals at mean fitness **−0.247**. The frozen grammar retained **8/100** at **−0.183**. Both learned couplings from raw projected state and internally generated velocity residuals.
+
+The report records the prototype discrepancies. The birth field included precession, the slaved arm used skew relaxation, and two midpoint corrections preserved norm without fully solving the midpoint equation. The original LMS step was within its single-step stability bound at unit energy. Selection used an in-sample mask and a degree-two bonus. The portal cap was a taper, learned directions protected the predictor, and grammar updates changed only the bias. Some archived smoke runs began at dimension six.
+
+[Audit report and per-seed tables](/home/youthk/.gemini/antigravity/scratch/inductive-closed-vortex/docs/MATHEMATICAL_AUDIT_AND_RESULTS.md) · [Verified primary JSON](/home/youthk/.gemini/antigravity/scratch/inductive-closed-vortex/results/icv_5way_final/icv_falsification_results.json) · [README and reproduction commands](/home/youthk/.gemini/antigravity/scratch/inductive-closed-vortex/README.md)
