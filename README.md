@@ -1,12 +1,31 @@
 # Inductive Closed Vortex
 
-Inductive Closed Vortex is a CPU simulation of an autonomous skew flow that can add and prune two-coordinate oscillators. The simulation predicts its own frontier velocity, proposes couplings from its residuals, and evaluates each new pair on held-out samples. A two-dimensional birth oscillator has an invariant trajectory and predictor throughout the evolution.
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24733257.svg)](https://doi.org/10.5281/zenodo.24733257)
 
-## Paper Manuscripts (8-Section Major Revision)
+**Preprint (Zenodo)**: [https://doi.org/10.5281/zenodo.24733257](https://doi.org/10.5281/zenodo.24733257) · **Author**: Yusuke Maeda
 
+Inductive Closed Vortex is a CPU simulation and mathematical framework investigating impossibility bounds and constructive models of open-ended structural growth in autonomous dynamical systems without external inputs under squared-norm conservation.
+
+## Paper Manuscripts (8-Section Preprint)
+
+- **Preprint PDF (English, 15 pages)**: [paper/Inductive_Closed_Vortex_Preprint_EN.pdf](paper/Inductive_Closed_Vortex_Preprint_EN.pdf)
 - **English Manuscript (Markdown)**: [paper/PAPER_EN.md](paper/PAPER_EN.md)
 - **Japanese Manuscript (日本語論文原稿)**: [paper/PAPER_JA.md](paper/PAPER_JA.md)
 - **LaTeX Source (Overleaf / arXiv / Zenodo ready)**: [paper/main.tex](paper/main.tex)
+
+## Citation
+
+```bibtex
+@misc{maeda2026icv,
+  author       = {Maeda, Yusuke},
+  title        = {Inductive Closed Vortex: Impossibility Bounds and Constructive Models of Open-Ended Structural Growth in Closed Dynamical Systems},
+  month        = dec,
+  year         = 2026,
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.24733257},
+  url          = {https://doi.org/10.5281/zenodo.24733257}
+}
+```
 
 Five conditions compare the fixed Euler frontier, a quadratic observable lift, growth without pruning, growth with a fixed proposal grammar, and growth with an adapting grammar. The [mathematical audit](docs/MATHEMATICAL_AUDIT_AND_RESULTS.md) gives the derivations, numerical checks, per-seed tables, and limits of inference. The [primary results JSON](results/icv_5way_final/icv_falsification_results.json) contains every proposal, structural event, counterfactual, and frozen-flow diagnostic.
 

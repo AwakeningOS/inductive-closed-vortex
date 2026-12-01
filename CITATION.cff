@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this preprint, code, or primary audit records, please cite it using the metadata below."
+type: software
+title: "Inductive Closed Vortex: Impossibility Bounds and Constructive Models of Open-Ended Structural Growth in Closed Dynamical Systems"
+authors:
+  - family-names: "Maeda"
+    given-names: "Yusuke"
+doi: "10.5281/zenodo.24733257"
+url: "https://doi.org/10.5281/zenodo.24733257"
+repository-code: "https://github.com/AwakeningOS/inductive-closed-vortex"
+license: "CC-BY-4.0"
+date-released: "2026-12-02"
+keywords:
+  - open-ended evolution
+  - closed dynamical systems
+  - norm-conserving dynamics
+  - reachable dimension
+  - self-modifying rules
+  - Inductive Closed Vortex
