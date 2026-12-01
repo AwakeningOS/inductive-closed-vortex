@@ -2,6 +2,12 @@
 
 Inductive Closed Vortex is a CPU simulation of an autonomous skew flow that can add and prune two-coordinate oscillators. The simulation predicts its own frontier velocity, proposes couplings from its residuals, and evaluates each new pair on held-out samples. A two-dimensional birth oscillator has an invariant trajectory and predictor throughout the evolution.
 
+## Paper Manuscripts
+
+- **English Manuscript (Markdown)**: [paper/PAPER_EN.md](paper/PAPER_EN.md)
+- **Japanese Manuscript (日本語論文原稿)**: [paper/PAPER_JA.md](paper/PAPER_JA.md)
+- **LaTeX Source (Overleaf / arXiv / Zenodo ready)**: [paper/main.tex](paper/main.tex)
+
 Five conditions compare the fixed Euler frontier, a quadratic observable lift, growth without pruning, growth with a fixed proposal grammar, and growth with an adapting grammar. The [mathematical audit](docs/MATHEMATICAL_AUDIT_AND_RESULTS.md) gives the derivations, numerical checks, per-seed tables, and limits of inference. The [primary results JSON](results/icv_5way_final/icv_falsification_results.json) contains every proposal, structural event, counterfactual, and frozen-flow diagnostic.
 
 ## Five-seed results

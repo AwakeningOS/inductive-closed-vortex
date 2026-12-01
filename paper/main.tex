@@ -1,0 +1,165 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\title{\textbf{Open-Ended Structural Unfolding in Closed Energy-Conserving Systems:\\
+Impossibility Boundaries, Exact Reachable-Dimension Growth,\\
+and Inductive Skew-Symmetric Dynamics}}
+
+\author{Technical Manuscript}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Can a strictly closed dynamical system---receiving no external inputs, supervisory signals, or energy injections---continually expand its effective state space, modify its own governing equations, and revise its rules for generating new structure? Naive closed constructions fail through dissipative decay to equilibrium, Poincar\'e recurrence in a compact fixed-dimensional space, Goodhart-like ``polar-sink'' collapse in which prediction error is minimized by draining energy out of active degrees of freedom, dependent observable lifting (Koopman or Carleman graphs), amplitude dilution under conserved total energy, or unselective ``time-tape'' memorization ($d \propto t$).
+
+We address this problem in two complementary parts. First, we prove sharp impossibility boundaries: under deterministic, piecewise locally Lipschitz evolution from an $m$-dimensional manifold, reachable Hausdorff dimension cannot exceed $m$; finite-bit deterministic initial states obey a strict Kolmogorov and $k \log_2 Q$-bit ceiling on independent phase creation; monotone dimension growth precludes global invariant probability measures; and conserved energy $\sum_j |x_j(t)|^2 = E_0$ bounds simultaneous $\varepsilon$-active modes by $E_0/\varepsilon^2$ while forcing worst-case revisit intervals across $d$ modes to satisfy $L \ge d\varepsilon^2/E_0$. Within the complement of these No-Go theorems, we construct an exact discrete-time closed system ($\|x\|^2 = 3$) achieving $R_{t_k} \cong [0,1] \times \mathbb{T}^k$ ($\dim_{\mathrm{top}} = k + 1$) via either a non-Lipschitz ternary Cantor surjection from a single continuum coordinate $s_0 \in [0,1]$ or an endogenous nondeterministic branching relation from one point, coupled to a self-rewriting cyclic automaton $G_p \to G_{2p}$. Computational verification confirms $8^3 = 512$ collision-free phase configurations, finite-bit rounding collapse, physical winding numbers $4$ versus $1$ at identical dimension, and zero spurious births on a chaotic hyperbolic torus automorphism ($\lambda = \log\frac{3+\sqrt{5}}{2} \approx 0.9624$).
+
+Second, we build \emph{Inductive Closed Vortex} (ICV), a smooth skew-symmetric differential engine ($\dot{x} = J_k(x)x$) integrated via converged midpoint Cayley maps that discovers autonomous oscillator pairs online from its own velocity residuals while protecting an invariant birth core $C_0$ via orthogonal-complement projection $P_k^\perp = I - U_k U_k^\top$ and reclaiming energy losslessly upon Minimum Description Length (MDL) pruning. Across a 5-condition, 5-seed audit (25 runs), squared-norm drift stays within $6.62 \times 10^{-14}$ and protected-core errors stay within $7.11 \times 10^{-15}$. Quadratic Koopman lifts reach dimension 25 with $\le 1.09 \times 10^{-8}$ held-out unexplained variance and zero dynamical impact, whereas autonomous pairs exhibit phase sensitivity, causal $J$-feedback divergence up to $1.527$, lossless energy reclamation across 186 rejected trials, and finite-time chaotic and multi-frequency emergence from an integrable Euler-top birth flow. Finally, 20-trial score-function adaptation of a parametric proposal policy ($6/100$ retained, mean fitness $-0.247$) trails the frozen baseline ($8/100$, $-0.183$), pinpointing the gap between parametric drift and syntactic rule rewriting.
+\end{abstract}
+
+\section{Introduction}
+
+Open-ended evolution in physical and computational systems is classically attributed to open boundaries through which free energy and novel external information enter. When the system boundary is strictly closed, sustaining genuine structural novelty becomes tightly constrained. Let $Z = (x, d, J, G, h)$ denote a complete closed state comprising a continuous state $x$ of active dimension $d$, a dynamical generator $J$, an internal generative-and-selective rule $G$, and any discrete readout pointer $h$. Four-level closed self-updating occurs when $x$ evolves under $J$, internal prediction residuals expand or prune $d$, newly materialized coordinates feed back into $J$, and $G$ rewrites itself so that identical dimensions subsequently yield physically distinct couplings.
+
+Such a system must simultaneously avoid six failure modes: (1) dissipative equilibration, (2) fixed-dimensional Poincar\'e recurrence, (3) \emph{polar-sink collapse} (draining base kinetic energy into a new coordinate where base dynamics vanish), (4) dependent Koopman/Carleman observable lifting $y = \phi(z)$ (Koopman, 1931; Brunton et al., 2016b), (5) $\sqrt{E_0/d}$ simultaneous energy dilution, and (6) $d \propto t$ time-tape memorization. Existing techniques---including SINDy (Brunton et al., 2016a), Orthogonal Weight Modification and Orthogonal Gradient Descent (Zeng et al., 2019; Farajtabar et al., 2020), dynamical low-rank approximation (Koch \& Lubich, 2007), Cayley rigid-body integrators (Hairer \& Vilmart, 2006), and MDL model selection (Rissanen, 1978)---address individual pieces, while self-configuring cosmological proposals such as Langan's (2002) CTMU motivate testing where closed self-expansion collides with mathematical impossibility.
+
+\section{Impossibility Boundaries for Closed Unfolding}
+
+Let $Z^+ = F(Z)$ be an autonomous update with initial set $A$, reachable set $R_t = F^t(A)$, and coordinate-forgetting projection $\pi$. Under any continuous lift $z \mapsto (z, \phi_1(z), \dots, \phi_m(z))$, $\pi$ is a continuous inverse on the graph, leaving topological dimension unchanged regardless of linear covariance rank.
+
+\begin{proposition}[Determinism, Regularity, and Finite Precision]
+\label{prop:nogo1}
+\begin{enumerate}
+  \item Under deterministic evolution $Z^+ = F(Z)$, the successor set $\{F(Z)\}$ from a fixed complete state $Z$ has dimension zero.
+  \item If $A$ lies in an $m$-dimensional smooth manifold and each $F^t$ is locally Lipschitz on countably many pieces, then $\dim_{\mathrm{H}} R_t \le m$.
+  \item For computable deterministic $F$ and finite-bit $Z_0$, prefix Kolmogorov complexity satisfies $K(Z_t) \le K(Z_0) + K(F) + K(t) + O(1)$. Reaching all $Q^k$ quantized phase states across $k$ newly created coordinates requires at least $k \log_2 Q$ bits in $Z_0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Item 1 is immediate. For Item 2, a Lipschitz-$L$ map scales cover diameters by at most $L$, preserving $\dim_{\mathrm{H}} \le m$ on each piece; countable stability preserves the bound globally. Item 3 follows because $Z_t$ is reconstructible from $(Z_0, F, t)$, and a deterministic map from fewer than $Q^k$ discrete codes cannot surject onto $Q^k$ outcomes.
+\end{proof}
+
+\begin{proposition}[Incompatibility with Stationary Probability Measures]
+If an integer dimension coordinate satisfies $d(F(Z)) \ge d(Z)$ under an $F$-invariant probability measure $\mu$, integrating the bounded strictly increasing function $b(d) = 1 - 2^{-d}$ gives $\int [b(d(F(Z))) - b(d(Z))]\,d\mu = 0$, whence $d(F(Z)) = d(Z)$ $\mu$-almost everywhere.
+\end{proposition}
+
+\begin{proposition}[Finite-Energy Dilution and Linear Revisit Lower Bound]
+\label{prop:energy}
+If orthogonal modes satisfy $\sum_{j=1}^d |x_j(t)|^2 = E_0$, then for every $\varepsilon > 0$:
+\[
+  \#\{j : |x_j(t)| \ge \varepsilon\} \le \frac{E_0}{\varepsilon^2}, \qquad
+  \left(\frac{1}{d}\sum_{j=1}^d |x_j(t)|^2\right)^{1/2} \le \sqrt{\frac{E_0}{d}}.
+\]
+Moreover, if all $d$ modes attain $|x_j(s)| \ge \varepsilon$ at least once within $L$ discrete steps, summing threshold contributions yields $d\varepsilon^2 \le \sum_{s=t}^{t+L-1}\sum_j |x_j(s)|^2 = L E_0$, hence $L \ge d\varepsilon^2 / E_0$.
+\end{proposition}
+
+\begin{proposition}[Internal Rule Rewriting under a Fixed Outer Law]
+On the disjoint union $\mathcal{Z} = \coprod_{d,J,G,h} M_{d,J,G,h}$, rewrites of $J$ and $G$ form a single autonomous map $F$. Semantic evolution of $G$ is falsifiably witnessed when (i) the minimal deterministic automaton state count of $G$ grows without bound along trajectories, and (ii) distinct evolved rules $G_p \neq G_q$ at identical $d$ induce distinct physical invariants on base observables.
+\end{proposition}
+
+\section{Exact Constructive Closed Model and Verification}
+
+At stage $n \ge 2$, let $u \in \mathbb{C}$, $s \in [0,1]$, $\theta_1, \dots, \theta_n \in \mathbb{T}$, and pointer $h \in \{1, \dots, n\}$ have amplitudes
+\[
+  |u|^2 = C, \qquad b_n = \sqrt{W 2^{-n}}\, e^{i\pi s}, \qquad w_j = W 2^{-j}, \qquad z_j = \sqrt{w_j + B\,\mathbf{1}_{\{j=h\}}}\, e^{i\theta_j},
+\]
+conserving $\|x\|_2^2 = C + W + B = E_0$ across all steps and births. Each tick updates $u^+ = u \exp[i(\pi/2 + \kappa\cos\theta_h)]$ ($0 < \kappa < \pi/4$) and $\theta_{\sigma_n(h)}^+ = \theta_{\sigma_n(h)} + c_h \theta_h \bmod 2\pi$, advancing $h$ cyclically. At sweep completion, expansion fires iff the shift closure defect $D_n = \operatorname{rank}((I - P_n) S P_n) > 0$. Upon expansion, the unary cyclic automaton $G_p$ outputs $(c_{n+1}, G^+) = (p, G_{2p})$ if $p \mid n$ (rewriting its transition table to its $2p$-state double cover) and $(1, G_p)$ otherwise. New phases arise via $(s^+, v) = P(s)$ using a non-Lipschitz ternary Cantor continuous surjection $P:[0,1]\to[0,1]^2$, yielding the exact topological homeomorphism $R_{t_k} \cong [0,1] \times \mathbb{T}^k$ ($\dim_{\mathrm{top}} = k+1$) as $s_0 \in [0,1]$ varies; replacing $P$ by the closed branching relation $Z \rightsquigarrow \{(Z_{\mathrm{updated}}, \eta) : \eta \in \mathbb{T}\}$ yields $\mathbb{T}^k$ from a single point.
+
+\begin{table}[t]
+\centering
+\caption{Exact computational verification of the constructive closed model ($C = B = W = 1, \kappa = \pi/6$).}
+\label{tab:astra}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Test Category & Theoretical Prediction & Verified Measurement \\
+\midrule
+Conservation \& motion ($n=2\to 20$) & $\|x\|^2=3,\ |u^+-u|\ge 1,\ |z_h|^2\ge 1$ & Max norm$^2$ err $1.33\times 10^{-15}$; min chord $1.0$ \\
+Causal phase action ($n=2\dots 20$) & $|u^+_{\theta=0} - u^+_{\theta=\pi}| = 1.0$ & Max error $3.33 \times 10^{-16}$; first-read dist $\ge 1.630$ \\
+Independent phases ($Q=8, k=3$) & $8^3 = 512$ collision-free vectors & $512/512$ reached ($0$ collisions; exact inverse) \\
+Finite-bit rounding ($b=3,6,8,9$) & Collapse below $512$ target states & Preimages collapse to $3, 10, 21, 24$ vectors \\
+Automaton $G_p \to G_{2p}$ & Minimal states $2,4,8,16$; winding $4$ vs $1$ & $\binom{p}{2} = 1,6,28,120$ pairs; winding $4$ vs $1$ \\
+Chaotic $M=2$ cat-map ring & $0$ births despite $\lambda = \log\frac{3+\sqrt{5}}{2}$ & $0$ births ($8{,}384$ ticks); $\hat{\lambda} = 0.9624236501192069$ \\
+Finite rings vs.\ unilateral shift & Stop at $n=M$; shift $n = \Theta(\sqrt{t})$ & $M=3,4,5 \to 3,4,5$; shift $n=130$, log-slope $0.4954$ \\
+Nondeterministic relation ($k=1,2,3$) & $8 \to 64 \to 512$ from fixed point & $8, 64, 512$ states matching deterministic set \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:astra} reports the computational audit across all predictions (`15/15` unit tests passing). Notably, on the $M=2$ ring, one sweep induces the hyperbolic torus automorphism $\begin{psmallmatrix}2&1\\1&1\end{psmallmatrix}$ with measured Lyapunov exponent matching $\log\frac{3+\sqrt{5}}{2}$ to 16 digits, yet $D_2 = 0$ prevents even a single spurious coordinate birth.
+
+\section{Continuous Autonomous Skew-Symmetric Inductive Vortex}
+
+In smooth differential settings without pre-built Cantor maps or shift operators, naive skew-symmetric residual portals $J_1(x) = \begin{psmallmatrix}J_0 & -b(x)\\ b(x)^\top & 0\end{psmallmatrix}$ suffer \emph{polar-sink collapse}: for $\psi(x) = x_1 x_2$ under $b(x) = \gamma(x_1 x_2 - w_3 x_3)[x_2, x_1]^\top$, RK4 integration drives $x \to [-0.062, 0.138, 0.989]^\top$, draining $97.7\%$ of energy into $x_3$ so $\psi \to -0.0085$ with $w_3 = 0.0014$. While Lie-derivative manifold locking $b(x) = \frac{\nabla\phi^\top J_0 x_{1:2} - \kappa(x_3 - \phi)}{\|x_{1:2}\|^2 + x_3\nabla\phi^\top x_{1:2}} x_{1:2}$ ($\phi = 0.25 x_1 x_2$) restores active power ($\overline{\psi^2} = 0.1216$) and learns $w_3 = 3.999955$ ($\mathrm{MSE} = 1.52 \times 10^{-11}$), it slaves $x_3$ to a Koopman graph.
+
+\textbf{Inductive Closed Vortex (ICV)} instead spawns two-coordinate autonomous pairs $w_i \in \mathbb{R}^2$ over a $2+3$ birth space $x = (c, z, w)$: $c \in C_0 \cong \mathbb{R}^2$ is a protected harmonic core ($\omega_{\mathrm{core}}=1$) and $z \in \mathbb{R}^3$ follows the integrable shifted Euler flow $\dot{z} = \nabla H(z) \times z$ with $H(z) = 1.1 z^\top \operatorname{diag}(0.75, 1.45, 2.35) z + (0.25, 0.15, 0.35)^\top z$, integrated by converged midpoint Cayley steps $x_{n+1} = (I - \frac{dt}{2}J(m))^{-1}(I + \frac{dt}{2}J(m))x_n$. Each pair couples outside $C_0$ via tapered portals $B_i = a_i \max(0, 1 - \|w_i\|^2/E_i) B_i^0$ ($a_i = \tanh(g_i^\top x_{<i})$), rotates at $\omega_i(1 + 0.25 a_i)$, and injects skew feedback $w_{i1}S_{i1} + w_{i2}S_{i2}$ into older non-core blocks. An online predictor $\hat{v} = (M_f + W P_k^\perp)x$ ($P_k^\perp = I - U_k U_k^\top$) learns secant frontier velocities via ridge-damped NLMS $W^+ = [(1 - \alpha\gamma)W + \alpha e p^\top]P_k^\perp$, consolidating beneficial directions shock-free ($M_f + WP_k^\perp = M_f' + W'P_{k,\mathrm{next}}^\perp$). Proposals blend empirical $\operatorname{Cov}(e, P_k^\perp x)$ singular directions with exploration under $G_t$ and survive iff held-out Gaussian MDL score $F = \frac{1}{2}\log\frac{\mathrm{NMSE}_{\mathrm{without}} + 10^{-10}}{\mathrm{NMSE}_{\mathrm{with}} + 10^{-10}} - 2(0.038) > 0$ alongside activity, velocity-impact, and 1:1 lock screens. Rejected pairs return $\|w\|^2$ orthogonally into $z_f \mapsto \sqrt{\|z_f\|^2 + \|w\|^2}\,z_f/\|z_f\|$ before truncation, preserving both $\|x\|^2$ and $U_k^\top x$.
+
+\section{Five-Condition Empirical Audit}
+
+\begin{table}[t]
+\centering
+\caption{Five-seed aggregate audit ($15{,}360$ evolutionary steps, $12{,}000$ primary and $48{,}000$ half-$dt$ extended frozen-flow steps; worst invariant errors across 5 seeds).}
+\label{tab:icv}
+\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Condition & Mean $d$ & Retained & Held-Out $1 - R^2$ & $D_{\mathrm{PR}}$ & $J$ Div. & Chaos (Prim./Ext.) & Max Norm$^2$ Err & Core Traj.\ Err \\
+\midrule
+\texttt{fixed\_closed} & 5.0 & --- & --- & 1.86 & 0.000 & 0/5 / --- & $2.78\times 10^{-14}$ & $7.11\times 10^{-15}$ \\
+\texttt{koopman\_slaved} & 25.0 & 50/50 & $\le 1.09\times 10^{-8}$ & 1.89 & 0.000 & 0/5 / --- & $5.20\times 10^{-14}$ & $7.11\times 10^{-15}$ \\
+\texttt{unpruned\_tape} & 25.0 & 50/50 & $1.006\text{--}1.077$ & 18.07 & 0.277 & 3/5 / 5/5 & $5.17\times 10^{-14}$ & $7.11\times 10^{-15}$ \\
+\texttt{icv\_fixed\_G} & 8.2 & 8/100 & $1.003\text{--}1.268$ & 5.52 & 0.806 & 4/5 / 4/5 & $6.62\times 10^{-14}$ & $7.11\times 10^{-15}$ \\
+\texttt{icv\_full} & 7.4 & 6/100 & $0.079\text{--}0.982$ & 3.72 & 0.914 & 0/5 / 1/5 & $4.26\times 10^{-14}$ & $7.11\times 10^{-15}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:icv} reports the 25-run audit across seeds $11, 22, 33, 44, 55$:
+\begin{enumerate}
+  \item \textbf{Autonomous state vs.\ Koopman lift}: \texttt{koopman\_slaved} reaches $d=25$ with $\le 1.09 \times 10^{-8}$ cubic-polynomial residual variance and $D_{\mathrm{PR}} = 1.89$, whereas all 14 snapshots with autonomous pairs satisfy $1 - R^2 \in [0.079, 1.268]$ and diverge under a $0.3\text{ rad}$ pair-phase rotation at fixed base state and norm.
+  \item \textbf{Causal $J$-feedback and exact core protection}: Removing mode-to-$J$ feedback diverges frontier rollouts up to $1.527$ while keeping pure-core trajectory and predictor errors within $7.11 \times 10^{-15}$ and $6.88 \times 10^{-15}$. Prune and consolidation events alter $\|x\|^2$ and operator entries by at most $4.44 \times 10^{-16}$ across 186 rejected trials.
+  \item \textbf{Breakout from birth integrability}: Fixed and Koopman arms exhibit pure $O(t)$ Euler shear ($t^{0.989\text{--}1.006}$, tail slope $0.0017$, zero extra spectral lines). Retained autonomous pairs induce sustained exponential separation across primary and extended half-$dt$ horizons in $4/5$ \texttt{icv\_fixed\_G} seeds ($0.136\text{--}0.217$), $5/5$ extended \texttt{unpruned\_tape} seeds, and \texttt{icv\_full} seed 55 ($0.178 / 0.215$), while \texttt{icv\_full} seeds 33 and 44 develop persistent non-harmonic frequency pairs supporting finite-time quasiperiodicity.
+  \item \textbf{Parametric vs.\ syntactic grammar adaptation}: In \texttt{icv\_full}, 20-trial score-function updates shift policy parameters by norm $1.004$ but retain $6/100$ proposals (mean fitness $-0.247$) versus $8/100$ ($-0.183$) for frozen $G_0$, contrasting sharply with the exact syntactic doubling $G_p \to G_{2p}$ of Section~3.
+\end{enumerate}
+
+\section{Conclusion}
+
+Closed energy-conserving systems can autonomously generate non-Koopman degrees of freedom, modify their own governing skew-symmetric vector fields, prune non-compressive dimensions without losing energy, and preserve protected subspaces to machine precision. At the same time, Proposition~\ref{prop:nogo1} and our finite-bit rounding experiments establish that strictly deterministic, finite-precision digital machines cannot endlessly originate independent degrees of freedom in isolation: genuine open-endedness requires open environmental coupling, non-Lipschitz continuum reservoirs, or endogenous nondeterministic branching coupled directly to syntactic structural rewriting.
+
+\begin{thebibliography}{99}
+\bibitem{benettin1980} Benettin, G., Galgani, L., Giorgilli, A., \& Strelcyn, J.-M. (1980). Lyapunov characteristic exponents for smooth dynamical systems and for Hamiltonian systems. \emph{Meccanica}, 15, 9--30.
+\bibitem{brunton2016sindy} Brunton, S.~L., Proctor, J.~L., \& Kutz, J.~N. (2016a). Discovering governing equations from data by sparse identification of nonlinear dynamical systems. \emph{PNAS}, 113(15), 3932--3937.
+\bibitem{brunton2016koopman} Brunton, S.~L., Brunton, B.~W., Proctor, J.~L., \& Kutz, J.~N. (2016b). Koopman invariant subspaces and finite linear representations of nonlinear dynamical systems for control. \emph{PLOS ONE}, 11(2), e0150171.
+\bibitem{farajtabar2020} Farajtabar, M., Azizan, N., Mott, A., \& Li, A. (2020). Orthogonal gradient descent for continual learning. \emph{AISTATS}, 3762--3773.
+\bibitem{hairer2006} Hairer, E., \& Vilmart, G. (2006). Preprocessed discrete Moser--Veselov algorithm for the rigid body. \emph{J.\ Phys.\ A}, 39(42), 13225--13235.
+\bibitem{koch2007} Koch, O., \& Lubich, C. (2007). Dynamical low-rank approximation. \emph{SIAM J.\ Matrix Anal.\ Appl.}, 29(2), 434--454.
+\bibitem{koopman1931} Koopman, B.~O. (1931). Hamiltonian systems and transformation in Hilbert space. \emph{PNAS}, 17(5), 315--318.
+\bibitem{langan2002} Langan, C.~M. (2002). The Cognitive-Theoretic Model of the Universe: A new kind of reality theory. \emph{PCID}, 1(2--3), 1--55.
+\bibitem{laskar2003} Laskar, J. (2003). Frequency map analysis and quasiperiodic decompositions. \emph{arXiv:math/0305364}.
+\bibitem{rissanen1978} Rissanen, J. (1978). Modeling by shortest data description. \emph{Automatica}, 14(5), 465--471.
+\bibitem{slock1993} Slock, D.~T.~M. (1993). On the convergence behavior of the LMS and the normalized LMS algorithms. \emph{IEEE Trans.\ Signal Process.}, 41(9), 2811--2825.
+\bibitem{takens1981} Takens, F. (1981). Detecting strange attractors in turbulence. \emph{Lecture Notes in Mathematics}, 898, 366--381.
+\bibitem{zeng2019} Zeng, G., Chen, Y., Cui, B., \& Yu, S. (2019). Continual learning of context-dependent processing in neural networks. \emph{Nature Machine Intelligence}, 1(8), 364--372.
+\end{thebibliography}
+
+\end{document}
