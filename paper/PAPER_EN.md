@@ -1,5 +1,7 @@
 # Inductive Closed Vortex: Impossibility Bounds and Constructive Models of Open-Ended Structural Growth in Closed Dynamical Systems
 
+**Author:** Yusuke Maeda
+
 ## Abstract
 
 Can an autonomous dynamical system without external inputs, supervisory targets, or exogenous resource injections continually expand its state space, alter its governing equations through newly created variables, and rewrite its internal rules for generating future structure? Naive autonomous constructions fail through dissipative decay to rest, recurrence under a finite invariant measure, Goodhart-like "polar-sink" collapse that minimizes prediction error by draining state norm into an idle coordinate, dependent observable lifting (Koopman or Carleman graphs), amplitude dilution across growing coordinates under a conserved quadratic budget, or unselective "time-tape" growth proportional to elapsed time.
