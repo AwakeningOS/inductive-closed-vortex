@@ -29,3 +29,15 @@ mkdir -p results/icv_5way_final
 rsync -a mini:/mnt/hdd1t/inductive_closed_vortex_20261202/results/icv_5way_final/icv_falsification_results.json \
   results/icv_5way_final/
 ```
+
+## Theoretical No-Go boundaries & Astra Section 6 exact verification
+
+The theoretical monograph [ASTRA_CLOSED_INFINITE_THEORY.md](docs/ASTRA_CLOSED_INFINITE_THEORY.md) establishes the No-Go boundaries for closed-system open-ended unfolding (finite-bit determinism vs continuum / endogenous nondeterministic branching, and finite-energy revisit time $L \ge d\varepsilon^2 / E_0$) and constructs an exact falsifiable closed model in `src/astra_model/`.
+
+- **Verification report**: [ASTRA_SECTION6_VERIFICATION.md](docs/ASTRA_SECTION6_VERIFICATION.md)
+- **Primary JSON**: [astra_section6_results.json](results/astra_section6/astra_section6_results.json) (15/15 unit tests PASS on `mini`; `512/512` collision-free independent phases via exact ternary Cantor surjection, finite-bit rounding collapse, `G_4` vs `G_8` winding numbers `4` vs `1`, and `0` births on the $M=2$ hyperbolic cat-map ring with measured Lyapunov exponent `0.9624236501192069`).
+
+```bash
+PYTHONPATH=. python3 -m unittest tests/test_astra_section6.py -v
+PYTHONPATH=. python3 -m src.astra_model.verify --out results/astra_section6/astra_section6_results.json
+```
