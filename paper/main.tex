@@ -2,6 +2,8 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{array}
 \usepackage{xcolor}
 \usepackage{hyperref}
 \usepackage{microtype}
@@ -13,14 +15,13 @@
   urlcolor=blue!60!black
 }
 
-\newtheorem{proposition}{Proposition}
 \newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
 \theoremstyle{remark}
 \newtheorem*{remark}{Remark}
 
-\title{\textbf{Open-Ended Structural Unfolding in Closed Energy-Conserving Systems:\\
-Impossibility Boundaries, Exact Reachable-Dimension Growth,\\
-and Inductive Skew-Symmetric Dynamics}}
+\title{\textbf{Inductive Closed Vortex: Impossibility Bounds and Constructive Models\\
+of Open-Ended Structural Growth in Closed Dynamical Systems}}
 
 \author{Technical Manuscript}
 \date{December 2026}
@@ -29,137 +30,304 @@ and Inductive Skew-Symmetric Dynamics}}
 \maketitle
 
 \begin{abstract}
-Can a strictly closed dynamical system---receiving no external inputs, supervisory signals, or energy injections---continually expand its effective state space, modify its own governing equations, and revise its rules for generating new structure? Naive closed constructions fail through dissipative decay to equilibrium, Poincar\'e recurrence in a compact fixed-dimensional space, Goodhart-like ``polar-sink'' collapse in which prediction error is minimized by draining energy out of active degrees of freedom, dependent observable lifting (Koopman or Carleman graphs), amplitude dilution under conserved total energy, or unselective ``time-tape'' memorization ($d \propto t$).
+Can an autonomous dynamical system without external inputs, supervisory signals, or exogenous resource injections continually expand its state space, alter its governing equations through newly created variables, and rewrite its internal rules for generating future structure? Naive autonomous constructions fail through dissipative decay to rest, recurrence under a finite invariant measure, Goodhart-like ``polar-sink'' collapse that minimizes prediction error by draining state norm into an idle coordinate, dependent observable lifting (Koopman or Carleman graphs), amplitude dilution under a conserved quadratic budget, or unselective ``time-tape'' growth ($d \propto t$).
 
-We address this problem in two complementary parts. First, we prove sharp impossibility boundaries: under deterministic, piecewise locally Lipschitz evolution from an $m$-dimensional manifold, reachable Hausdorff dimension cannot exceed $m$; finite-bit deterministic initial states obey a strict Kolmogorov and $k \log_2 Q$-bit ceiling on independent phase creation; monotone dimension growth precludes global invariant probability measures; and conserved energy $\sum_j |x_j(t)|^2 = E_0$ bounds simultaneous $\varepsilon$-active modes by $E_0/\varepsilon^2$ while forcing worst-case revisit intervals across $d$ modes to satisfy $L \ge d\varepsilon^2/E_0$. Within the complement of these No-Go theorems, we construct an exact discrete-time closed system ($\|x\|^2 = 3$) achieving $R_{t_k} \cong [0,1] \times \mathbb{T}^k$ ($\dim_{\mathrm{top}} = k + 1$) via either a non-Lipschitz ternary Cantor surjection from a single continuum coordinate $s_0 \in [0,1]$ or an endogenous nondeterministic branching relation from one point, coupled to a self-rewriting cyclic automaton $G_p \to G_{2p}$. Computational verification confirms $8^3 = 512$ collision-free phase configurations, finite-bit rounding collapse, physical winding numbers $4$ versus $1$ at identical dimension, and zero spurious births on a chaotic hyperbolic torus automorphism ($\lambda = \log\frac{3+\sqrt{5}}{2} \approx 0.9624$).
+Separating Euclidean squared-norm conservation $\|x\|_2^2 = E_0$ on continuous state coordinates from the unmodeled physical cost of storing discrete rule structures or arbitrary-precision numbers, we address this question across two complementary models. First, we establish sharp impossibility bounds: countably piecewise locally Lipschitz deterministic maps from an $m$-dimensional smooth manifold satisfy $\dim_{\mathrm{H}} R_t \le m$; deterministic maps from an ensemble distinguishable by $b$ bits obey $b \ge k \log_2 Q$ to realize $Q^k$ quantized phase configurations at a fixed time (a bound on fixed-time choice multiplicity that leaves unbounded sequential structure generation and growing rule descriptions with expanding memory intact); monotone dimension growth is incompatible with any invariant probability measure assigning positive mass to growing trajectories; and a conserved quadratic budget $\sum_j |x_j(t)|^2 = E_0$ bounds simultaneous $\varepsilon$-active coordinates by $E_0/\varepsilon^2$ while forcing revisit intervals across $d$ active coordinates to satisfy $L \ge d\varepsilon^2/E_0$. Within the complement of these bounds, we prove \textbf{Theorem~\ref{thm:reach}}: an autonomous discrete-time spotlight-automaton system conserving $\|x\|_2^2 = C + W + B = 3$ sequentially actualizes built-in unilateral-shift potential ($S e_j = e_{j+1}$) to achieve $R_{t_k}^{\mathrm{det}} \cong [0,1] \times \mathbb{T}^k$ ($\dim_{\mathrm{top}} = k + 1$) as $s_0 \in [0,1]$ varies under a ternary Cantor surjection, and $R_{t_k}^{\mathrm{rel}}(\{Z_0\}) \cong \mathbb{T}^k$ ($\dim_{\mathrm{top}} = k$) from one point under a closed nondeterministic birth relation, while a self-rewriting cyclic automaton $G_p \to G_{2p}$ yields unbounded minimal-DFA state growth ($p = 2,4,8,16,\dots$) and distinct winding numbers ($4$ vs.\ $1$). Computational audits confirm $8^3 = 512$ collision-free states, separate the $b < 9$ information bound from $b = 9$ uniform-quantization sensitivity, confirm zero spurious births on a chaotic cat-map ring ($\lambda_{\mathrm{sweep}} = 0.9624236501192069$ per two-site sweep), and show that polynomial quiescent weights $6/(\pi^2 j^2)$ extend the single-read $\pi/4$ noise horizon at $\sigma = 10^{-4}$ from stage $26$ to $5{,}514$, whereas cumulative shear transport still crosses $\pi/4$ at stages $6\text{--}8$ ($\sigma = 10^{-4}$) and stages $13\text{--}15$ (noiseless \texttt{float64}).
 
-Second, we build \emph{Inductive Closed Vortex} (ICV), a smooth skew-symmetric differential engine ($\dot{x} = J_k(x)x$) integrated via converged midpoint Cayley maps that discovers autonomous oscillator pairs online from its own velocity residuals while protecting an invariant birth core $C_0$ via orthogonal-complement projection $P_k^\perp = I - U_k U_k^\top$ and reclaiming energy losslessly upon Minimum Description Length (MDL) pruning. Across a 5-condition, 5-seed audit (25 runs), squared-norm drift stays within $6.62 \times 10^{-14}$ and protected-core errors stay within $7.11 \times 10^{-15}$. Quadratic Koopman lifts reach dimension 25 with $\le 1.09 \times 10^{-8}$ held-out unexplained variance and zero dynamical impact, whereas autonomous pairs exhibit phase sensitivity, causal $J$-feedback divergence up to $1.527$, lossless energy reclamation across 186 rejected trials, and finite-time chaotic and multi-frequency emergence from an integrable Euler-top birth flow. Finally, 20-trial score-function adaptation of a parametric proposal policy ($6/100$ retained, mean fitness $-0.247$) trails the frozen baseline ($8/100$, $-0.183$), pinpointing the gap between parametric drift and syntactic rule rewriting.
+Second, we formulate \emph{Inductive Closed Vortex} (ICV), an autonomous hybrid dynamical system combining midpoint-Cayley skew-symmetric integration, orthogonal-complement velocity learning, predictive code-length proxy selection, norm-preserving pruning, and exact protection of a birth core $C_0$. We prove analytically that a minimal Lie-derivative lock preserves $\|z(t)\|_2^2 \ge 0.9375$ globally. Across 25 baseline runs, smooth-ensemble reachability scans, and 40 paired 80-trial runs ($3{,}200$ graded trials), squared-norm drift stays within $8.84 \times 10^{-14}$ ($5.03 \times 10^{-14}$ for baseline \texttt{icv\_fixed\_G}, $6.62 \times 10^{-14}$ for \texttt{icv\_full}). Retained pairs act as causally active autonomous state variables altering $J$ up to divergence $1.527$ and generating chaotic and two-frequency regimes from an integrable Euler top; smooth ensembles naturally populate phase-separated near-fibers down to base gap $0.01319$ while relational circle birth yields $32/32$ retained phases at exact zero initial base gap; and a compositional self-rewriting grammar alters operators and downstream base trajectories on $6/8$ identical mid-run snapshots, yet neither syntactic rewriting ($75/640$), 80-trial parametric adaptation ($77/640$), nor covariance-aligned frames ($70/640$) beats frozen mixed exploration ($87/640$) or isotropic random frames ($89/640$), isolating experience-driven improvement of generative capability as the central open challenge.
 \end{abstract}
 
 \section{Introduction}
 
-Open-ended evolution in physical and computational systems is classically attributed to open boundaries through which free energy and novel external information enter. When the system boundary is strictly closed, sustaining genuine structural novelty becomes tightly constrained. Let $Z = (x, d, J, G, h)$ denote a complete closed state comprising a continuous state $x$ of active dimension $d$, a dynamical generator $J$, an internal generative-and-selective rule $G$, and any discrete readout pointer $h$. Four-level closed self-updating occurs when $x$ evolves under $J$, internal prediction residuals expand or prune $d$, newly materialized coordinates feed back into $J$, and $G$ rewrites itself so that identical dimensions subsequently yield physically distinct couplings.
+Open-ended evolution and continual learning are classically formulated for open systems that absorb external energy and environmental observations. When external inputs are removed, every state transition, coordinate birth, and rule change must be generated autonomously from internal state $Z = (x, d, J, G, h)$, comprising a continuous vector $x$ of active dimension $d$, a dynamical generator $J$, an internal generative-and-selective rule $G$, and discrete auxiliary state $h$. Throughout, we distinguish \emph{autonomous systems without external inputs} ($Z^+ = F(Z)$) from thermodynamic closure of all physical implementation costs: our models conserve the Euclidean \textbf{squared norm} $\|x\|_2^2 = E_0$ (\textbf{conserved quadratic budget}) on continuous coordinates, while discrete storage for growing automaton tables, predictor matrices, stream counters, or arbitrary-precision rationals is tracked explicitly outside $\|x\|_2^2$. Charging a positive minimum energy $e_* > 0$ per discrete symbol against $E_0$ would immediately bound $d \le E_0 / e_*$.
 
-Such a system must simultaneously avoid six failure modes: (1) dissipative equilibration, (2) fixed-dimensional Poincar\'e recurrence, (3) \emph{polar-sink collapse} (draining base kinetic energy into a new coordinate where base dynamics vanish), (4) dependent Koopman/Carleman observable lifting $y = \phi(z)$ (Koopman, 1931; Brunton et al., 2016b), (5) $\sqrt{E_0/d}$ simultaneous energy dilution, and (6) $d \propto t$ time-tape memorization. Existing techniques---including SINDy (Brunton et al., 2016a), Orthogonal Weight Modification and Orthogonal Gradient Descent (Zeng et al., 2019; Farajtabar et al., 2020), dynamical low-rank approximation (Koch \& Lubich, 2007), Cayley rigid-body integrators (Hairer \& Vilmart, 2006), and MDL model selection (Rissanen, 1978)---address individual pieces, while self-configuring cosmological proposals such as Langan's (2002) CTMU motivate testing where closed self-expansion collides with mathematical impossibility.
+Sustaining four-level self-updating across $(x, d, J, G)$ must simultaneously avoid six failure modes: (1) dissipative equilibration; (2) measure-preserving recurrence in fixed dimension (note that Poincar\'e recurrence requires a \emph{finite invariant measure}~\cite{hochman2012}; state-dependent skew flows $\dot{x} = J(x)x$ preserve $\|x\|_2^2$ on compact spheres without automatically preserving phase volume); (3) \emph{polar-sink collapse}, in which an unconstrained residual portal drains norm out of base coordinates into an idle coordinate so base dynamics vanish; (4) dependent Koopman or Carleman observable lifting $y = \phi(z)$~\cite{koopman1931,brunton2016b}; (5) $\sqrt{E_0/d}$ simultaneous quadratic-budget dilution; and (6) $d \propto t$ time-tape memorization.
 
-\section{Impossibility Boundaries for Closed Unfolding}
+Addressing open-ended development in autonomous norm-conserving systems requires resolving a six-stage chain:
+\[
+  \text{Information supply} \to \text{Degree-of-freedom realization} \to \text{Finite-budget maintenance}
+  \to \text{Causal } J\text{-feedback} \to \text{Rule rewriting} \to \text{Superior generative capability}.
+\]
+We establish impossibility bounds (Section~\ref{sec:bounds}), prove exact reachable-dimension growth via Theorem~\ref{thm:reach} (Section~\ref{sec:exact}), audit exact and finite-mantissa multi-stage endurance (Section~\ref{sec:verify}), prove global polar-sink avoidance and formulate hybrid ICV (Section~\ref{sec:icv}), and report 25 baseline runs, smooth-ensemble fiber tests, and $3{,}200$-trial syntactic/covariance/horizon ablations (Sections~\ref{sec:eval}--\ref{sec:discussion}).
 
-Let $Z^+ = F(Z)$ be an autonomous update with initial set $A$, reachable set $R_t = F^t(A)$, and coordinate-forgetting projection $\pi$. Under any continuous lift $z \mapsto (z, \phi_1(z), \dots, \phi_m(z))$, $\pi$ is a continuous inverse on the graph, leaving topological dimension unchanged regardless of linear covariance rank.
+\section{Related Work}
+\label{sec:related}
 
-\begin{proposition}[Determinism, Regularity, and Finite Precision]
+\paragraph{Open-ended evolution and self-modifying systems.}
+Stepney~\cite{stepney2012} established the need for unconventional computing models in which the state space itself grows under explicit meta-dynamics and self-reference. Banzhaf et al.~\cite{banzhaf2016} classified open-ended novelty into within-space \emph{variation}, state-space-expanding \emph{innovation}, and meta-level \emph{emergence}, paralleling Taylor's~\cite{taylor2019} distinction between search within a possibility space and expansion of the possibility space itself, as well as our $(x, d, J, G)$ hierarchy. Adams et al.~\cite{adams2017} modeled unbounded evolution via state-dependent transition rules, showing that strict open-endedness in finite discrete spaces requires growing state spaces or effective openness, while Hern\'andez-Orozco et al.~\cite{hernandez2018} derived algorithmic-information undecidability and irreducibility conditions for open-ended emergence. Constructively, Koza~\cite{koza1995} introduced architecture-altering genetic programming operations, Christen~\cite{christen2024} implemented open-ended metamodels via self-modifying code, and Langan~\cite{langan2002} conceptualized reality as a closed self-configuring language (CTMU). Unlike prior work treating self-modification or open subsystem rules separately, our framework unifies exact topological reachable-dimension growth, finite-bit supply bounds, quadratic-budget dilution/revisit bounds, bounded-below causal backreaction, and minimal-DFA/winding-number rule rewriting in one audited framework.
+
+\paragraph{Observable lifts, subspace continual learning, and geometric integration.}
+Koopman theory~\cite{koopman1931,brunton2016b} and SINDy~\cite{brunton2016a} lift observables or regress sparse equations over fixed libraries; exact quadratic lifts form our \texttt{koopman\_slaved} negative control. For continual protection and selection, ICV builds on Orthogonal Weight Modification~\cite{zeng2019}, Orthogonal Gradient Descent~\cite{farajtabar2020}, Normalized LMS~\cite{slock1993}, MDL principles~\cite{rissanen1978}, and score-function reinforcement~\cite{williams1992}, combined with dynamical low-rank approximation~\cite{koch2007}, rank-adaptive robust integrators~\cite{ceruti2022}, and discrete Moser--Veselov / Cayley rigid-body integrators~\cite{hairer2006}.
+
+\section{Mathematical Framework and Impossibility Results}
+\label{sec:bounds}
+
+Let $Z^+ = F(Z)$ evolve autonomously from initial set $A$ with reachable set $R_t = F^t(A)$ and coordinate-forgetting projection $\pi$ onto pre-existing base coordinates $z$. Genuine degree-of-freedom creation separates into (i) \emph{post-state branching} from a fixed complete state $Z$, (ii) \emph{reachable-fiber dimension} of $R_t \cap \pi^{-1}(z)$ at fixed current $z$, and (iii) \emph{causal observability} on future base trajectories.
+
+For any continuous feature map $\Gamma(z) = (z, \phi_1(z), \dots, \phi_m(z))$ on $D \subset \mathbb{R}^m$, $\pi|_{\Gamma(D)}$ is a continuous inverse, so $\Gamma(D) \cong D$ preserves \emph{topological} dimension $\dim_{\mathrm{top}}$ regardless of covariance rank. By contrast, \emph{Hausdorff} dimension is preserved if $\phi$ is locally Lipschitz, whereas non-Lipschitz H\"older continuous graphs can satisfy $\dim_{\mathrm{H}} \Gamma(D) > \dim_{\mathrm{H}} D$ while remaining topologically homeomorphic to $D$.
+
+\begin{proposition}[Determinism, Piecewise Lipschitz Regularity, and Finite-Bit Supply Bound]
 \label{prop:nogo1}
 \begin{enumerate}
-  \item Under deterministic evolution $Z^+ = F(Z)$, the successor set $\{F(Z)\}$ from a fixed complete state $Z$ has dimension zero.
-  \item If $A$ lies in an $m$-dimensional smooth manifold and each $F^t$ is locally Lipschitz on countably many pieces, then $\dim_{\mathrm{H}} R_t \le m$.
-  \item For computable deterministic $F$ and finite-bit $Z_0$, prefix Kolmogorov complexity satisfies $K(Z_t) \le K(Z_0) + K(F) + K(t) + O(1)$. Reaching all $Q^k$ quantized phase states across $k$ newly created coordinates requires at least $k \log_2 Q$ bits in $Z_0$.
+  \item Under deterministic evolution $Z^+ = F(Z)$, the successor set $\{F(Z)\}$ from any complete state $Z$ has dimension zero.
+  \item If $A$ lies in an $m$-dimensional smooth manifold and $F^t$ is locally Lipschitz on countably many measurable pieces $A = \bigcup_{i=1}^\infty A_i$, then $\dim_{\mathrm{H}} R_t \le m$.
+  \item For computable deterministic $F$ and finite-bit $Z_0$, prefix Kolmogorov complexity satisfies $K(Z_t) \le K(Z_0) + K(F) + K(t) + O(1)$. If an initial ensemble $A_b$ is distinguishable by $b$ bits ($|A_b| \le 2^b$), reaching $Q^k$ distinct quantized states across $k$ newly created coordinates at a fixed time $t$ requires $Q^k \le 2^b$, i.e., $b \ge k \log_2 Q$.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-Item 1 is immediate. For Item 2, a Lipschitz-$L$ map scales cover diameters by at most $L$, preserving $\dim_{\mathrm{H}} \le m$ on each piece; countable stability preserves the bound globally. Item 3 follows because $Z_t$ is reconstructible from $(Z_0, F, t)$, and a deterministic map from fewer than $Q^k$ discrete codes cannot surject onto $Q^k$ outcomes.
+Item~1 is immediate. For Item~2, a Lipschitz-$L_i$ map scales $\delta$-cover diameters by at most $L_i$, giving $\dim_{\mathrm{H}} F^t(A_i) \le \dim_{\mathrm{H}} A_i \le m$; countable stability yields $\dim_{\mathrm{H}} R_t \le m$ (smooth complete finite-dimensional ODEs also preserve $\dim_{\mathrm{top}}$ via diffeomorphism). For Item~3, $Z_t$ is computable from $(Z_0, F, t)$, and $|F^t(A_b)| \le |A_b| \le 2^b$ precludes surjecting onto $Q^k > 2^b$ fixed-time outcomes.
 \end{proof}
 
-\begin{proposition}[Incompatibility with Stationary Probability Measures]
-If an integer dimension coordinate satisfies $d(F(Z)) \ge d(Z)$ under an $F$-invariant probability measure $\mu$, integrating the bounded strictly increasing function $b(d) = 1 - 2^{-d}$ gives $\int [b(d(F(Z))) - b(d(Z))]\,d\mu = 0$, whence $d(F(Z)) = d(Z)$ $\mu$-almost everywhere.
-\end{proposition}
+Table~\ref{tab:scope} clarifies the exact scope of Proposition~\ref{prop:nogo1}(3): it restricts fixed-time independent choice multiplicity, not sequential deterministic structure generation with growing memory.
 
-\begin{proposition}[Finite-Energy Dilution and Linear Revisit Lower Bound]
-\label{prop:energy}
-If orthogonal modes satisfy $\sum_{j=1}^d |x_j(t)|^2 = E_0$, then for every $\varepsilon > 0$:
-\[
-  \#\{j : |x_j(t)| \ge \varepsilon\} \le \frac{E_0}{\varepsilon^2}, \qquad
-  \left(\frac{1}{d}\sum_{j=1}^d |x_j(t)|^2\right)^{1/2} \le \sqrt{\frac{E_0}{d}}.
-\]
-Moreover, if all $d$ modes attain $|x_j(s)| \ge \varepsilon$ at least once within $L$ discrete steps, summing threshold contributions yields $d\varepsilon^2 \le \sum_{s=t}^{t+L-1}\sum_j |x_j(s)|^2 = L E_0$, hence $L \ge d\varepsilon^2 / E_0$.
-\end{proposition}
-
-\begin{proposition}[Internal Rule Rewriting under a Fixed Outer Law]
-On the disjoint union $\mathcal{Z} = \coprod_{d,J,G,h} M_{d,J,G,h}$, rewrites of $J$ and $G$ form a single autonomous map $F$. Semantic evolution of $G$ is falsifiably witnessed when (i) the minimal deterministic automaton state count of $G$ grows without bound along trajectories, and (ii) distinct evolved rules $G_p \neq G_q$ at identical $d$ induce distinct physical invariants on base observables.
-\end{proposition}
-
-\section{Exact Constructive Closed Model and Verification}
-
-At stage $n \ge 2$, let $u \in \mathbb{C}$, $s \in [0,1]$, $\theta_1, \dots, \theta_n \in \mathbb{T}$, and pointer $h \in \{1, \dots, n\}$ have amplitudes
-\[
-  |u|^2 = C, \qquad b_n = \sqrt{W 2^{-n}}\, e^{i\pi s}, \qquad w_j = W 2^{-j}, \qquad z_j = \sqrt{w_j + B\,\mathbf{1}_{\{j=h\}}}\, e^{i\theta_j},
-\]
-conserving $\|x\|_2^2 = C + W + B = E_0$ across all steps and births. Each tick updates $u^+ = u \exp[i(\pi/2 + \kappa\cos\theta_h)]$ ($0 < \kappa < \pi/4$) and $\theta_{\sigma_n(h)}^+ = \theta_{\sigma_n(h)} + c_h \theta_h \bmod 2\pi$, advancing $h$ cyclically. At sweep completion, expansion fires iff the shift closure defect $D_n = \operatorname{rank}((I - P_n) S P_n) > 0$. Upon expansion, the unary cyclic automaton $G_p$ outputs $(c_{n+1}, G^+) = (p, G_{2p})$ if $p \mid n$ (rewriting its transition table to its $2p$-state double cover) and $(1, G_p)$ otherwise. New phases arise via $(s^+, v) = P(s)$ using a non-Lipschitz ternary Cantor continuous surjection $P:[0,1]\to[0,1]^2$, yielding the exact topological homeomorphism $R_{t_k} \cong [0,1] \times \mathbb{T}^k$ ($\dim_{\mathrm{top}} = k+1$) as $s_0 \in [0,1]$ varies; replacing $P$ by the closed branching relation $Z \rightsquigarrow \{(Z_{\mathrm{updated}}, \eta) : \eta \in \mathbb{T}\}$ yields $\mathbb{T}^k$ from a single point.
-
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
-\caption{Exact computational verification of the constructive closed model ($C = B = W = 1, \kappa = \pi/6$).}
-\label{tab:astra}
+\caption{Scope of the finite-initial-bit deterministic bound ($b \ge k \log_2 Q$).}
+\label{tab:scope}
 \small
+\begin{tabular}{@{}p{0.68\textwidth}c@{}}
+\toprule
+Property & Finite-$b$ Determinism (Growing Memory) \\
+\midrule
+Sequentially generate infinitely many distinct structures over $t \to \infty$ (e.g., primes) & Possible \\
+Increase internal rule description size or minimal-DFA state count over time & Possible \\
+Increase computational or structural complexity along one trajectory & Possible \\
+Realize $> 2^b$ independent alternative configurations at a \textbf{fixed} time $t$ & Impossible ($Q^k \le 2^b$) \\
+Realize multiple distinct futures from one \textbf{identical} complete initial state $Z_0$ & Impossible \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}[Stationary Probability Obstruction to Monotone Dimension Growth]
+\label{prop:measure}
+If an integer dimension coordinate satisfies $d(F(Z)) \ge d(Z)$ everywhere and $\mu$ is an $F$-invariant probability measure, integrating the bounded strictly increasing function $\beta(d) = 1 - 2^{-d}$ yields $\int [\beta(d(F(Z))) - \beta(d(Z))]\,d\mu = 0$ with non-negative integrand, whence $d(F(Z)) = d(Z)$ $\mu$-almost everywhere. No stationary probability measure can assign positive mass to unboundedly growing trajectories.
+\end{proposition}
+
+\begin{proposition}[Conserved Quadratic Budget: Dilution and Revisit Lower Bound]
+\label{prop:budget}
+If orthogonal modes satisfy $\sum_{j=1}^d |x_j(t)|^2 = E_0$, then for any $\varepsilon > 0$, $\#\{j : |x_j(t)| \ge \varepsilon\} \le E_0/\varepsilon^2$ and $(d^{-1}\sum_{j=1}^d |x_j(t)|^2)^{1/2} \le \sqrt{E_0/d}$. Moreover, if all $d$ modes attain $|x_j(s_j)| \ge \varepsilon$ at least once within $L$ discrete steps, summing threshold contributions yields $d\varepsilon^2 \le \sum_{s=t}^{t+L-1}\sum_{j=1}^d |x_j(s)|^2 = L E_0$, so $L \ge d\varepsilon^2 / E_0$.
+\end{proposition}
+
+\begin{proposition}[Internal Rule Rewriting under a Fixed Meta-Map]
+\label{prop:meta}
+On $\mathcal{Z} = \coprod_{d,J,G,h} M_{d,J,G,h}$, rewrites of $J$ and $G$ form a fixed autonomous map $F$. Nontrivial evolution of $G_t$ is witnessed operationally by (i) growth in minimal-DFA or rule-graph state count of $G_t$ and (ii) distinct operators and downstream base trajectories when two evolved rules act on identical state snapshots (distinct from growth in the Kolmogorov complexity of $F$).
+\end{proposition}
+
+\section{Exact Construction of Unbounded Reachable-Dimension Growth}
+\label{sec:exact}
+
+At stage $n \ge 2$, let $u \in \mathbb{C}$, $s \in [0,1]$, $\theta_1, \dots, \theta_n \in \mathbb{T} = \mathbb{R}/(2\pi\mathbb{Z})$, and cyclic pointer $h \in \{1,\dots,n\}$. Given $C, B, W > 0$ and any positive summable weights $\{w_j\}_{j=1}^\infty$ with $\sum_{j=1}^\infty w_j = W$ and tail reserve $R_n = W - \sum_{j=1}^n w_j > 0$ (baseline $w_j = W 2^{-j}, R_n = W 2^{-n}$; polynomial $w_j = 6W/(\pi^2 j^2)$ in Section~\ref{sec:verify}), define $x = (u, b_n, z_1, z_2, \dots) \in \ell^2(\mathbb{C})$ by
+\[
+  |u|^2 = C, \qquad b_n = \sqrt{R_n}\, e^{i\pi s}, \qquad
+  z_j = \sqrt{w_j + B\,\mathbf{1}_{\{j=h\}}}\, e^{i\theta_j} \;\;(1 \le j \le n), \qquad z_{j>n} = 0.
+\]
+Using $\pi s \in [0,\pi]$ makes $s \mapsto b_n$ injective on $[0,1]$, and $R_n = w_{n+1} + R_{n+1}$ conserves $\|x\|_2^2 = C + W + B = E_0$ identically across all ticks and births. Under $J_n = (\sigma_n, c_1, \dots, c_n)$ with $\sigma_n = (1\;2\;\cdots\;n)$ and $c_j \in \mathbb{Z}_{>0}$, one tick updates $u^+ = u \exp[i(\pi/2 + \kappa\cos\theta_h)]$ ($0 < \kappa < \pi/4$) and $\theta_{\sigma_n(h)}^+ = \theta_{\sigma_n(h)} + c_h \theta_h \bmod 2\pi$, maintaining $|u^+ - u| \ge 2\sqrt{C}\sin((\pi/2 - \kappa)/2) > 0$.
+
+At sweep end ($h = n$), coordinate $n + 1$ spawns iff the closure defect $D_n = \operatorname{rank}((I - P_n) S P_n) > 0$ on $V_n = \operatorname{span}(e_1,\dots,e_n)$. Finite rings ($S e_M = e_1$) halt permanently at $n = M$ ($D_M = 0$), whereas the unilateral shift $S e_j = e_{j+1}$ gives $D_n = 1$ for all $n \ge 2$ ($n = \Theta(\sqrt{t})$). Upon birth, the $p$-state unary cyclic automaton $G_p$ ($n = p = 2, c_1 = c_2 = 1$ initially) sets $(c_{n+1}, G^+) = (p, G_{2p})$ if $p \mid n$ (rewriting its transition table to its $2p$-state double cover) and $(1, G_p)$ otherwise; by Myhill--Nerode distinguishability of residues modulo $p$, $\{1^m : p \mid m\}$ requires strictly $p$ minimal DFA states ($2,4,8,16,\dots$), and $G_4$ vs.\ $G_8$ at $n = 4$ induces winding numbers $4$ vs.\ $1$.
+
+\begin{theorem}[Exact Reachable-Set Homeomorphism and Relational Counterpart]
+\label{thm:reach}
+Fix $u_0 \in \mathbb{C}$ ($|u_0|^2 = C$), $(\theta_{1,0}, \theta_{2,0}) \in \mathbb{T}^2$, $J_2 = (\sigma_2,1,1)$, $G_2$, $h_0 = 1$, and $S e_j = e_{j+1}$, and let $t_k$ be the instant immediately after the $k$-th birth ($n = 2 + k$).
+\begin{enumerate}
+  \item[(a)] \textbf{Deterministic continuum model:} There exists an explicit continuous surjection $P: [0,1] \to [0,1]^2$ such that updating $(s^+, v) = P(s)$ and $\theta_{\mathrm{new}} = 2\pi v \bmod 2\pi$ at each birth as $s_0$ varies over $[0,1]$ yields
+  \[
+    R_{t_k}^{\mathrm{det}} \cong [0,1] \times \mathbb{T}^k, \qquad \dim_{\mathrm{top}} R_{t_k}^{\mathrm{det}} = k + 1.
+  \]
+  \item[(b)] \textbf{Fixed-point nondeterministic relational model:} Omitting $P$, fixing $s \equiv 0$ at one initial state $Z_0$, and branching via $Z \rightsquigarrow \{Z_{\mathrm{updated}}(\eta) : \eta \in \mathbb{T}\}$ at each birth yields
+  \[
+    R_{t_k}^{\mathrm{rel}}(\{Z_0\}) \cong \mathbb{T}^k, \qquad \dim_{\mathrm{top}} R_{t_k}^{\mathrm{rel}}(\{Z_0\}) = k.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) \emph{Cantor bit de-interleaving.} On the ternary Cantor set $\mathcal{C} = \{\sum_{m=1}^\infty 2\beta_m 3^{-m} : \beta_m \in \{0,1\}\}$, $\{0,2\}$-ternary digits are unique. Define $P_{\mathcal{C}}(s) = (\sum_{r=1}^\infty \beta_{2r-1} 2^{-r}, \sum_{r=1}^\infty \beta_{2r} 2^{-r})$. If $s, s' \in \mathcal{C}$ satisfy $|s - s'| < 3^{-2N}$, their first $2N$ ternary digits coincide, so both output components agree in $N$ binary bits and differ by $\le 2^{-N}$; hence $P_{\mathcal{C}}$ is uniformly continuous on $\mathcal{C}$ (while local slopes scale as $\frac{1}{2}(9/2)^r \to \infty$).
+
+(2) \emph{Surjectivity onto $[0,1]^2$.} Any $(u_1, u_2) \in [0,1]^2$ has binary expansions $\sum_{r\ge 1}\alpha_r 2^{-r}, \sum_{r\ge 1}\gamma_r 2^{-r}$; interleaving $\beta_{2r-1}=\alpha_r, \beta_{2r}=\gamma_r$ yields $s \in \mathcal{C}$ with $P_{\mathcal{C}}(s) = (u_1, u_2)$.
+
+(3) \emph{Affine gap extension.} Since $[0,1]\setminus \mathcal{C} = \bigsqcup_{\ell=1}^\infty (a_\ell, b_\ell)$ with $a_\ell, b_\ell \in \mathcal{C}$, defining $P((1-\lambda)a_\ell + \lambda b_\ell) = (1-\lambda)P_{\mathcal{C}}(a_\ell) + \lambda P_{\mathcal{C}}(b_\ell)$ preserves uniform continuity and convexity, giving a continuous surjection $P: [0,1] \to [0,1]^2$.
+
+(4) \emph{Iterated preimage realization.} Sweeps leave $s$ untouched, and each birth angle $\theta_{2+j} = 2\pi v_j \bmod 2\pi$ depends on $v_j$ only via $\eta_j = [2\pi v_j] \in \mathbb{T}$. Thus $x(t_k) = \Phi_k(s_k, \eta_1, \dots, \eta_k)$ is a well-defined continuous map $\Phi_k: [0,1] \times \mathbb{T}^k \to \ell^2(\mathbb{C})$. For any $(s_k, \eta_1, \dots, \eta_k)$, choosing $v_j \in [0,1)$ with $[2\pi v_j] = \eta_j$ and inductively selecting $s_{j-1} \in P^{-1}(s_j, v_j)$ ($j = k,\dots,1$) produces $s_0 \in [0,1]$ realizing that tuple, so $R_{t_k}^{\mathrm{det}} = \Phi_k([0,1]\times \mathbb{T}^k)$.
+
+(5) \emph{Inverse shear recovery.} From $x(t_k)$, $s_k \in [0,1]$ is uniquely recovered from $b_{2+k} = \sqrt{R_{2+k}}e^{i\pi s_k}$ (since $\pi s_k \in [0,\pi]$ is injective), and $\eta_k \in \mathbb{T}$ is read directly from the un-swept coordinate $z_{2+k}$. Because $(c_1,\dots,c_{1+k})$ is deterministic and $\sigma_{1+k}(h) \neq h$ leaves $\theta_h$ unaltered during tick $h$, inverting stage $1+k$ in reverse order $h = 1+k, \dots, 1$ via $\theta_{\sigma_{1+k}(h)} \leftarrow \theta_{\sigma_{1+k}(h)} - c_h \theta_h \bmod 2\pi$ and $u \leftarrow u \exp[-i(\pi/2 + \kappa\cos\theta_h)]$ uniquely reconstructs $x(t_{k-1})$. Induction down to $j = 1$ proves $\Phi_k$ is injective.
+
+(6) \emph{Compact-to-Hausdorff homeomorphism.} Because $[0,1]\times \mathbb{T}^k$ is compact and $\ell^2(\mathbb{C})$ is Hausdorff, the continuous bijection $\Phi_k$ is a homeomorphism onto $R_{t_k}^{\mathrm{det}}$ ($\dim_{\mathrm{top}} = k + 1$). Restricting $\Phi_k$ to $\{0\}\times \mathbb{T}^k$ proves (b).
+\end{proof}
+
+\begin{remark}[Built-in structural potential]
+Unbounded expansion in Theorem~\ref{thm:reach} actualizes structural potential already encoded in the infinite unilateral shift $S e_j = e_{j+1}$ ($D_n = 1$) and, in Part~(a), information already present in $s_0 \in [0,1]$; it proves sequential actualization and stage-uniform causal coupling under a conserved quadratic budget, not creation of infinite potential from a finite substrate.
+\end{remark}
+
+\section{Computational Verification of the Exact Model}
+\label{sec:verify}
+
+Implemented in \texttt{src/astra\_model/} with exact \texttt{Fraction} rationals, ternary Cantor addresses, and \texttt{float64} observables ($C = B = W = 1, \kappa = \pi/6$; $15/15$ tests passing), Table~\ref{tab:astra} reports the baseline falsification audit, Table~\ref{tab:bits} separates finite-bit bounds from uniform-quantization sensitivity, and Table~\ref{tab:endurance} summarizes our 320-trajectory multi-stage noise and mantissa endurance audit (\texttt{Experiment A3}).
+
+\begin{table}[htbp]
+\centering
+\caption{Baseline verification of the exact spotlight-automaton model ($C = B = W = 1, \kappa = \pi/6$).}
+\label{tab:astra}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lll@{}}
 \toprule
 Test Category & Theoretical Prediction & Verified Measurement \\
 \midrule
-Conservation \& motion ($n=2\to 20$) & $\|x\|^2=3,\ |u^+-u|\ge 1,\ |z_h|^2\ge 1$ & Max norm$^2$ err $1.33\times 10^{-15}$; min chord $1.0$ \\
-Causal phase action ($n=2\dots 20$) & $|u^+_{\theta=0} - u^+_{\theta=\pi}| = 1.0$ & Max error $3.33 \times 10^{-16}$; first-read dist $\ge 1.630$ \\
-Independent phases ($Q=8, k=3$) & $8^3 = 512$ collision-free vectors & $512/512$ reached ($0$ collisions; exact inverse) \\
-Finite-bit rounding ($b=3,6,8,9$) & Collapse below $512$ target states & Preimages collapse to $3, 10, 21, 24$ vectors \\
-Automaton $G_p \to G_{2p}$ & Minimal states $2,4,8,16$; winding $4$ vs $1$ & $\binom{p}{2} = 1,6,28,120$ pairs; winding $4$ vs $1$ \\
-Chaotic $M=2$ cat-map ring & $0$ births despite $\lambda = \log\frac{3+\sqrt{5}}{2}$ & $0$ births ($8{,}384$ ticks); $\hat{\lambda} = 0.9624236501192069$ \\
-Finite rings vs.\ unilateral shift & Stop at $n=M$; shift $n = \Theta(\sqrt{t})$ & $M=3,4,5 \to 3,4,5$; shift $n=130$, log-slope $0.4954$ \\
-Nondeterministic relation ($k=1,2,3$) & $8 \to 64 \to 512$ from fixed point & $8, 64, 512$ states matching deterministic set \\
+Norm \& base motion ($n=2\to 20$, 209 ticks) & $\|x\|_2^2=3,\ |u^+-u|\ge 1,\ |z_h|^2\ge 1$ & Max norm$^2$ err $1.332\times 10^{-15}$; min chord $1.0$; min $|z_h|^2 = 1.000000954$ \\
+Non-compactness \& causal bound ($n=2\dots 20$) & First-read dist $\ge 1$; $|u^+_{\theta=0} - u^+_{\theta=\pi}| = 1.0$ & Min first-read dist $1.6303$; max causal error $3.33 \times 10^{-16}$ \\
+Independent phases ($Q=8, k=3$ births) & $8^3 = 512$ collision-free vectors from $s_0$ & $512/512$ reached ($0$ collisions; $100\%$ inverse shear recovery) \\
+Automaton rewriting $G_p \to G_{2p}$ & Minimal DFA states $2,4,8,16$; winding $4$ vs.\ $1$ & Myhill--Nerode pairs $\binom{p}{2} = 1,6,28,120$; exact winding $4$ vs.\ $1$ \\
+Chaotic $M=2$ cat-map ring ($8{,}384$ ticks) & $0$ births; $\lambda_{\mathrm{sweep}} = \log\frac{3+\sqrt{5}}{2}$ per 2-site sweep & $0$ births ($n=2$); $\hat{\lambda}_{\mathrm{sweep}} = 0.9624236501192069$ ($0.481211825$/tick) \\
+Finite rings vs.\ unilateral shift ($8{,}384$ ticks) & Stop at $n=M$; shift $n = \Theta(\sqrt{t})$ & $M=3,4,5 \to 3,4,5$; shift $n=130$ ($128$ births, log-slope $0.4954$) \\
+Nondeterministic relation ($k=1,2,3$) & $8 \to 64 \to 512$ states from fixed point & $8, 64, 512$ states matching deterministic mode set \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
-Table~\ref{tab:astra} reports the computational audit across all predictions (`15/15` unit tests passing). Notably, on the $M=2$ ring, one sweep induces the hyperbolic torus automorphism $\begin{psmallmatrix}2&1\\1&1\end{psmallmatrix}$ with measured Lyapunov exponent matching $\log\frac{3+\sqrt{5}}{2}$ to 16 digits, yet $D_2 = 0$ prevents even a single spurious coordinate birth.
-
-\section{Continuous Autonomous Skew-Symmetric Inductive Vortex}
-
-In smooth differential settings without pre-built Cantor maps or shift operators, naive skew-symmetric residual portals $J_1(x) = \begin{psmallmatrix}J_0 & -b(x)\\ b(x)^\top & 0\end{psmallmatrix}$ suffer \emph{polar-sink collapse}: for $\psi(x) = x_1 x_2$ under $b(x) = \gamma(x_1 x_2 - w_3 x_3)[x_2, x_1]^\top$, RK4 integration drives $x \to [-0.062, 0.138, 0.989]^\top$, draining $97.7\%$ of energy into $x_3$ so $\psi \to -0.0085$ with $w_3 = 0.0014$. While Lie-derivative manifold locking $b(x) = \frac{\nabla\phi^\top J_0 x_{1:2} - \kappa(x_3 - \phi)}{\|x_{1:2}\|^2 + x_3\nabla\phi^\top x_{1:2}} x_{1:2}$ ($\phi = 0.25 x_1 x_2$) restores active power ($\overline{\psi^2} = 0.1216$) and learns $w_3 = 3.999955$ ($\mathrm{MSE} = 1.52 \times 10^{-11}$), it slaves $x_3$ to a Koopman graph.
-
-\textbf{Inductive Closed Vortex (ICV)} instead spawns two-coordinate autonomous pairs $w_i \in \mathbb{R}^2$ over a $2+3$ birth space $x = (c, z, w)$: $c \in C_0 \cong \mathbb{R}^2$ is a protected harmonic core ($\omega_{\mathrm{core}}=1$) and $z \in \mathbb{R}^3$ follows the integrable shifted Euler flow $\dot{z} = \nabla H(z) \times z$ with $H(z) = 1.1 z^\top \operatorname{diag}(0.75, 1.45, 2.35) z + (0.25, 0.15, 0.35)^\top z$, integrated by converged midpoint Cayley steps $x_{n+1} = (I - \frac{dt}{2}J(m))^{-1}(I + \frac{dt}{2}J(m))x_n$. Each pair couples outside $C_0$ via tapered portals $B_i = a_i \max(0, 1 - \|w_i\|^2/E_i) B_i^0$ ($a_i = \tanh(g_i^\top x_{<i})$), rotates at $\omega_i(1 + 0.25 a_i)$, and injects skew feedback $w_{i1}S_{i1} + w_{i2}S_{i2}$ into older non-core blocks. An online predictor $\hat{v} = (M_f + W P_k^\perp)x$ ($P_k^\perp = I - U_k U_k^\top$) learns secant frontier velocities via ridge-damped NLMS $W^+ = [(1 - \alpha\gamma)W + \alpha e p^\top]P_k^\perp$, consolidating beneficial directions shock-free ($M_f + WP_k^\perp = M_f' + W'P_{k,\mathrm{next}}^\perp$). Proposals blend empirical $\operatorname{Cov}(e, P_k^\perp x)$ singular directions with exploration under $G_t$ and survive iff held-out Gaussian MDL score $F = \frac{1}{2}\log\frac{\mathrm{NMSE}_{\mathrm{without}} + 10^{-10}}{\mathrm{NMSE}_{\mathrm{with}} + 10^{-10}} - 2(0.038) > 0$ alongside activity, velocity-impact, and 1:1 lock screens. Rejected pairs return $\|w\|^2$ orthogonally into $z_f \mapsto \sqrt{\|z_f\|^2 + \|w\|^2}\,z_f/\|z_f\|$ before truncation, preserving both $\|x\|^2$ and $U_k^\top x$.
-
-\section{Five-Condition Empirical Audit}
-
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
-\caption{Five-seed aggregate audit ($15{,}360$ evolutionary steps, $12{,}000$ primary and $48{,}000$ half-$dt$ extended frozen-flow steps; worst invariant errors across 5 seeds).}
-\label{tab:icv}
+\caption{Finite-bit quantization across $k = 3$ births ($Q = 8$, $Q^k = 512$, $k\log_2 Q = 9$ bits): $b < 9$ reflects the universal $2^b$ bound, whereas $b = 9$ reflects resolution sensitivity between base-$3$ Cantor slopes and uniform base-$2$ grids.}
+\label{tab:bits}
 \small
-\begin{tabular}{@{}lrrrrrrrr@{}}
+\begin{tabular}{@{}rrrr@{}}
 \toprule
-Condition & Mean $d$ & Retained & Held-Out $1 - R^2$ & $D_{\mathrm{PR}}$ & $J$ Div. & Chaos (Prim./Ext.) & Max Norm$^2$ Err & Core Traj.\ Err \\
+Bit Width $b$ & Rounded 512 Preimages & Full $2^b$ Uniform Grid Scan & Exact $s_3 = 0$ Fiber Hits \\
 \midrule
-\texttt{fixed\_closed} & 5.0 & --- & --- & 1.86 & 0.000 & 0/5 / --- & $2.78\times 10^{-14}$ & $7.11\times 10^{-15}$ \\
-\texttt{koopman\_slaved} & 25.0 & 50/50 & $\le 1.09\times 10^{-8}$ & 1.89 & 0.000 & 0/5 / --- & $5.20\times 10^{-14}$ & $7.11\times 10^{-15}$ \\
-\texttt{unpruned\_tape} & 25.0 & 50/50 & $1.006\text{--}1.077$ & 18.07 & 0.277 & 3/5 / 5/5 & $5.17\times 10^{-14}$ & $7.11\times 10^{-15}$ \\
-\texttt{icv\_fixed\_G} & 8.2 & 8/100 & $1.003\text{--}1.268$ & 5.52 & 0.806 & 4/5 / 4/5 & $6.62\times 10^{-14}$ & $7.11\times 10^{-15}$ \\
-\texttt{icv\_full} & 7.4 & 6/100 & $0.079\text{--}0.982$ & 3.72 & 0.914 & 0/5 / 1/5 & $4.26\times 10^{-14}$ & $7.11\times 10^{-15}$ \\
+3 & $3 / 512$ & $7 / 8$ & 1 \\
+6 & $10 / 512$ & $54 / 64$ & 2 \\
+8 & $21 / 512$ & $231 / 256$ & 1 \\
+9 & $24 / 512$ & $508 / 512$ & 1 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:icv} reports the 25-run audit across seeds $11, 22, 33, 44, 55$:
-\begin{enumerate}
-  \item \textbf{Autonomous state vs.\ Koopman lift}: \texttt{koopman\_slaved} reaches $d=25$ with $\le 1.09 \times 10^{-8}$ cubic-polynomial residual variance and $D_{\mathrm{PR}} = 1.89$, whereas all 14 snapshots with autonomous pairs satisfy $1 - R^2 \in [0.079, 1.268]$ and diverge under a $0.3\text{ rad}$ pair-phase rotation at fixed base state and norm.
-  \item \textbf{Causal $J$-feedback and exact core protection}: Removing mode-to-$J$ feedback diverges frontier rollouts up to $1.527$ while keeping pure-core trajectory and predictor errors within $7.11 \times 10^{-15}$ and $6.88 \times 10^{-15}$. Prune and consolidation events alter $\|x\|^2$ and operator entries by at most $4.44 \times 10^{-16}$ across 186 rejected trials.
-  \item \textbf{Breakout from birth integrability}: Fixed and Koopman arms exhibit pure $O(t)$ Euler shear ($t^{0.989\text{--}1.006}$, tail slope $0.0017$, zero extra spectral lines). Retained autonomous pairs induce sustained exponential separation across primary and extended half-$dt$ horizons in $4/5$ \texttt{icv\_fixed\_G} seeds ($0.136\text{--}0.217$), $5/5$ extended \texttt{unpruned\_tape} seeds, and \texttt{icv\_full} seed 55 ($0.178 / 0.215$), while \texttt{icv\_full} seeds 33 and 44 develop persistent non-harmonic frequency pairs supporting finite-time quasiperiodicity.
-  \item \textbf{Parametric vs.\ syntactic grammar adaptation}: In \texttt{icv\_full}, 20-trial score-function updates shift policy parameters by norm $1.004$ but retain $6/100$ proposals (mean fitness $-0.247$) versus $8/100$ ($-0.183$) for frozen $G_0$, contrasting sharply with the exact syntactic doubling $G_p \to G_{2p}$ of Section~3.
-\end{enumerate}
+For \texttt{Experiment A3}, an isolated quiescent mode at radius $\sqrt{w_j}$ perturbed by $|\xi| \le \sigma$ suffers worst-case angular error $\arcsin(\sigma/\sqrt{w_j})$. Guaranteeing error $\le \tau = \pi/4$ yields last guaranteed index $j_{\mathrm{exp}} = \lfloor \log_2(W\sin^2\tau / \sigma^2)\rfloor$ under $w_j = W 2^{-j}$ vs.\ $j_{\mathrm{poly}} = \lfloor \sqrt{6W}\sin\tau / (\pi\sigma)\rfloor$ under $w_j = 6W/(\pi^2 j^2)$ (reducing stage-40 readout gain $g_{40} = \sqrt{1+B/w_{40}}$ from $1{,}048{,}576$ to $51.31$). However, across complete 818-tick trajectories ($n = 2 \to 40$, 8 seeds; Table~\ref{tab:endurance}), repeated torus shears propagate earlier errors via $e_k^+ \approx e_k + c_h e_h + \delta_k$, causing trajectories under \emph{both} allocations to cross $\pi/4$ at stages $6\text{--}8$ for $\sigma = 10^{-4}$ and stages $13\text{--}15$ in noiseless \texttt{float64} (\texttt{float16}: $6\text{--}7$, \texttt{float32}: $9$), even while squared-norm errors remain at rounding scale ($8.88\times 10^{-16}$ in \texttt{float64}, $2.35\times 10^{-38}$ in 128-bit arithmetic).
 
-\section{Conclusion}
+\begin{table}[htbp]
+\centering
+\caption{Spotlight endurance (\texttt{Experiment A3}, $\tau = \pi/4$, $n = 2 \to 40$): isolated worst-case first unguaranteed stage vs.\ observed first failure stage range over 8 full trajectories.}
+\label{tab:endurance}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Noise $\sigma$ & Exp.\ Isolated Fail (Analytic / Meas.) & Poly.\ Isolated Fail (Analytic / Meas.) & Full Traj.\ First Fail (\texttt{float64}, Exp.\ / Poly.) & Full Traj.\ First Fail (\texttt{mp128}, Exp.\ / Poly.) \\
+\midrule
+$0$ & Unbounded / $>40$ & Unbounded / $>40$ & $13\text{--}15$ / $14\text{--}15$ & $22\text{--}24$ / $22\text{--}23$ \\
+$10^{-12}$ & $79$ / $>40$ & $551{,}328{,}895{,}422$ / $>40$ & $11\text{--}12$ / $11\text{--}14$ & $11\text{--}12$ / $11\text{--}13$ \\
+$10^{-9}$ & $59$ / $>40$ & $551{,}328{,}896$ / $>40$ & $10$ / $10\text{--}11$ & $10$ / $10\text{--}11$ \\
+$10^{-6}$ & $39$ / $39$ & $551{,}329$ / $>40$ & $8\text{--}9$ / $8\text{--}9$ & $8\text{--}9$ / $8\text{--}9$ \\
+$10^{-4}$ & $26$ / $26$ & $5{,}514$ / $>40$ & $6\text{--}7$ / $6\text{--}8$ & $6\text{--}7$ / $6\text{--}8$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
 
-Closed energy-conserving systems can autonomously generate non-Koopman degrees of freedom, modify their own governing skew-symmetric vector fields, prune non-compressive dimensions without losing energy, and preserve protected subspaces to machine precision. At the same time, Proposition~\ref{prop:nogo1} and our finite-bit rounding experiments establish that strictly deterministic, finite-precision digital machines cannot endlessly originate independent degrees of freedom in isolation: genuine open-endedness requires open environmental coupling, non-Lipschitz continuum reservoirs, or endogenous nondeterministic branching coupled directly to syntactic structural rewriting.
+\section{Inductive Closed Vortex (ICV)}
+\label{sec:icv}
+
+Without pre-built Cantor maps or shift operators, naive skew-symmetric residual portals $J_1(x) = \begin{psmallmatrix}J_0 & -b(x)\\ b(x)^\top & 0\end{psmallmatrix}$ on $x = (z_1, z_2, y)^\top$ ($\|x(0)\|_2^2 = 1$, $\omega = 1.3$, $\psi(z) = z_1 z_2$) suffer \emph{polar-sink collapse}: under $b(x) = \gamma(z_1 z_2 - w_3 y)[z_2, z_1]^\top$, $4{,}000$ RK4 steps ($\Delta t = 0.01, \gamma = 2.5, \eta = 0.8$) drive $x \to [-0.062, 0.138, 0.989]^\top$ ($w_3 = 0.0014$, norm error $1.74\times 10^{-9}$), draining $97.7\%$ of the quadratic budget into $y$. Replacing $b(x)$ by the Lie-derivative lock $b(x) = \frac{\nabla\phi(z)^\top J_0 z - \kappa(y - \phi(z))}{D(z,y)} z$ with $D(z,y) = \|z\|_2^2 + y\nabla\phi(z)^\top z$ admits an analytic guarantee:
+
+\begin{proposition}[Global Non-Collapse of the Minimal Lie-Derivative Lock]
+\label{prop:lielock}
+For $\|x(0)\|_2^2 = 1$, $\phi(z) = \alpha z_1 z_2$ ($\alpha = 0.25$), $\kappa > 0$, and $|\delta(0)| = |y(0) - \phi(z(0))| \le 0.125$, all $t \ge 0$ satisfy $D(z(t), y(t)) \ge 0.75\,\|z(t)\|_2^2 \ge 0.703125 > 0$, $\delta(t) = \delta(0)e^{-\kappa t}$, and $\|z(t)\|_2^2 \ge 0.9375$.
+\end{proposition}
+
+\begin{proof}
+Where $D > 0$, skew symmetry preserves $\|z\|_2^2 + y^2 = 1$, and $\nabla\phi(z)^\top z = 2\phi(z) = 2\alpha z_1 z_2$ gives $|\phi(z)| \le \frac{\alpha}{2}\|z\|_2^2 \le 0.125$. Along trajectories, $\dot{\delta} = \frac{D}{\|z\|_2^2}b^\top z - \nabla\phi^\top J_0 z = -\kappa\delta$, so $|\delta(t)| \le 0.125$ and $|y(t)| \le |\phi| + |\delta| \le 0.25$. Hence $\|z(t)\|_2^2 = 1 - y(t)^2 \ge 0.9375$ and $D = \|z\|_2^2 + 2\alpha y z_1 z_2 \ge (1 - \alpha|y|)\|z\|_2^2 \ge 0.9375\,\|z\|_2^2 > 0.703125 > 0$ globally.
+\end{proof}
+
+Because locking $y \to \phi(z)$ still restricts states to a Koopman graph, \textbf{ICV} is formulated as an autonomous \textbf{hybrid dynamical system} combining piecewise continuous skew flows with discrete structural transitions over $x = (c, z, w)$: (1) a $2+3$ birth space with protected harmonic core $c \in C_0 \cong \mathbb{R}^2$ ($\|c\|_2^2 = 0.25$) and integrable shifted Euler frontier $\dot{z} = \nabla H(z)\times z$, $H(z) = 1.1 z^\top \operatorname{diag}(0.75,1.45,2.35)z + (0.25,0.15,0.35)^\top z$ ($\|z\|_2^2 = 0.75$), integrated via converged midpoint Cayley steps $x_{n+1} = (I - \frac{dt}{2}J(m))^{-1}(I + \frac{dt}{2}J(m))x_n$; (2) autonomous pairs $w_i \in \mathbb{R}^2$ coupled outside $C_0$ via tapered portals $B_i = a_i \max(0, 1 - \|w_i\|_2^2/E_i)B_i^0$ ($a_i = \tanh(g_i^\top x_{<i})$), modulated frequency $\omega_i(1+0.25a_i)$, and explicit skew $J$-feedback $w_{i1}S_{i1} + w_{i2}S_{i2}$; (3) an orthogonal-complement NLMS velocity predictor $\hat{v} = (M_f + W P_k^\perp)x$ ($P_k^\perp = I - U_k U_k^\top$) with shock-free rank-1 consolidation $M_f \leftarrow M_f + W q q^\top$; and (4) candidate grading over 384-step windows via the \textbf{predictive code-length proxy}
+\[
+  F = \frac{1}{2}\log\!\left(\frac{\mathrm{NMSE}_{\mathrm{without}} + 10^{-10}}{\mathrm{NMSE}_{\mathrm{with}} + 10^{-10}}\right) - 2(0.038) > 0,
+\]
+paired with activity ($\ge 10^{-4}E_0$), velocity-impact ($\ge 1\%$ RMS), and 3-coordinate frontier 1:1 frequency-lock screens, plus \textbf{norm-preserving pruning} $z_f \mapsto \sqrt{\|z_f\|_2^2 + \|w_i\|_2^2}\,z_f/\|z_f\|_2$ on rejected pairs.
+
+\section{Empirical Evaluation}
+\label{sec:eval}
+
+\subsection{Five-Condition Baseline Audit (25 Runs)}
+
+Table~\ref{tab:icv_base} reports the 5-seed baseline audit (\texttt{11,22,33,44,55}, $15{,}360$ evolutionary steps + $12{,}000$ primary + $48{,}000$ half-$dt$ extended audit steps; $11/11$ invariant tests passing), with verified all-horizon worst norm-squared drifts ($5.03\times 10^{-14}$ for \texttt{icv\_fixed\_G}, $6.62\times 10^{-14}$ for \texttt{icv\_full}). Exact quadratic lifts (\texttt{koopman\_slaved}) reach $d = 25$ with $1 - R^2_{\mathrm{poly3}} \le 1.09\times 10^{-8}$ and zero dynamical impact, whereas all 14 snapshots retaining autonomous pairs exhibit $1 - R^2_{\mathrm{poly3}} \in [0.079, 1.268]$ (excluding low-degree polynomial graphs, though not arbitrary higher-order or history functionals), diverge under $0.3\text{ rad}$ pair-phase rotation at fixed base $z$ and $\|x\|_2^2$, and diverge up to $1.527$ when explicit $J$-feedback is removed---establishing \textbf{causally active autonomous state variables}. Positive exponential separation emerges from the integrable Euler frontier~\cite{benettin1980,takens1981} in $4/5$ \texttt{icv\_fixed\_G} seeds, $5/5$ extended \texttt{unpruned\_tape} seeds, and \texttt{icv\_full} seed 55, while non-chaotic \texttt{icv\_full} seeds 33 and 44 develop persistent two-frequency frontier spectra~\cite{laskar2003}. Across 186 rejected trials, norm-preserving pruning jumps stay $\le 4.44\times 10^{-16}$. Over 20 trials, \texttt{icv\_full} ($6/100$, mean $F = -0.247$) trails \texttt{icv\_fixed\_G} ($8/100$, $-0.183$).
+
+\begin{table}[htbp]
+\centering
+\caption{Five-condition baseline ICV audit across 5 seeds (25 runs; worst invariants across evolution, primary, and extended horizons).}
+\label{tab:icv_base}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrlrrclrr@{}}
+\toprule
+Condition & Mean $d$ & Kept & Held-Out $1 - R^2_{\mathrm{poly3}}$ & $D_{\mathrm{PR}}$ & $J$-Div. & Chaos (Pri./Ext.) & Worst Norm$^2$ Drift & Core Err & Prune $\Delta$Norm$^2$ \\
+\midrule
+\texttt{fixed\_closed} & 5.0 & --- & --- & 1.86 & 0.000 & $0/5$ / --- & $2.78\times 10^{-14}$ & $7.11\times 10^{-15}$ & --- \\
+\texttt{koopman\_slaved} & 25.0 & $50/50$ & $1.18\text{e-}9\text{--}1.09\text{e-}8$ & 1.89 & 0.000 & $0/5$ / --- & $5.20\times 10^{-14}$ & $7.11\times 10^{-15}$ & --- \\
+\texttt{unpruned\_tape} & 25.0 & $50/50$ & $1.006\text{--}1.077$ & 18.07 & 0.277 & $3/5$ / $5/5$ & $5.17\times 10^{-14}$ & $7.11\times 10^{-15}$ & --- \\
+\texttt{icv\_fixed\_G} & 8.2 & $8/100$ & $1.003\text{--}1.268$ & 5.52 & 0.806 & $4/5$ / $4/5$ & $5.03\times 10^{-14}$ & $7.11\times 10^{-15}$ & $4.44\times 10^{-16}$ \\
+\texttt{icv\_full} & 7.4 & $6/100$ & $0.079\text{--}0.982$ & 3.72 & 0.914 & $0/5$ / $1/5$ & $6.62\times 10^{-14}$ & $7.11\times 10^{-15}$ & $4.44\times 10^{-16}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Ensemble Reachability and Natural Near-Fibers (\texttt{Experiment S1})}
+
+Evolving smooth initial charts $z_0(a,b) = \sqrt{0.75}(n + a e_1 + b e_2)/\|n + a e_1 + b e_2\|_2$ ($m=1$: 65-point curve; $m=2$: $17\times 13$ patch; step $3{,}840$, $d_{\max}=7$) confirms $O(h^2)$ normal-remainder decay on regular itineraries ($9.87\times 10^{-8} \to 6.17\times 10^{-9}$ on the curve), matching Proposition~\ref{prop:nogo1}(2). Among trajectories retaining active birth 5 with phase separation $\ge \pi/2$ and 48-step future divergence $> \max(0.02, 2\|z_1 - z_2\|_2)$, bounded refinement reaches natural base gap $\mathbf{0.01972}$ on the curve ($\Delta\phi = 1.846\text{ rad} \to 0.2865$ future gap) and $\mathbf{0.01319}$ on the patch ($\Delta\phi = 1.573\text{ rad} \to 0.1654$), with zero pairs below $\delta = 0.01$ (leaving exact zero-gap deterministic coincidence unresolved). Conversely, circle-valued relational birth ($\varepsilon_b = 0.01$) from the single chart center places $\mathbf{32/32}$ phases at exact initial base gap $0.0$, diverging to diameter $0.3046$ after 432 steps with $32/32$ passing selection ($F \in [0.00463, 0.06288]$, max norm$^2$ drift $9.33\times 10^{-15}$).
+
+\subsection{Self-Rewriting Grammar, Covariance Ablation, and 80-Trial Horizon (\texttt{Experiments S2, A1, A2})}
+
+Table~\ref{tab:icv_rev} summarizes 40 paired runs across 8 seeds (\texttt{11--88}), 5 arms, and 80 graded trials ($61{,}440$ steps/run, $3{,}200$ total trials; worst norm$^2$ drift $8.84\times 10^{-14}$, core error $0$). In \texttt{S2}, \texttt{icv\_syntactic\_G} evolves prefix-trie operator words over (\texttt{portal}, \texttt{gate}, \texttt{feedback}, \texttt{frequency}) up to 16 productions and depth 5; placing $G_0$ vs.\ $G_{80}$ onto the \textbf{identical trial-41 snapshot} changes operators and 96-step base trajectories in $\mathbf{6/8}$ seeds ($48/64$ draws, up to $1.615$ base divergence), yet retains $75/640$ vs.\ $87/640$ for \texttt{Fixed}. In \texttt{A1}, strictly empirical covariance frames ($70/640$) trail matched isotropic random frames ($89/640$, $-2.97\text{ pp}$, $p = 0.2813$), incurring $104$ weak-coupling and $96$ low-activity rejections vs.\ $9$ and $0$. In \texttt{A2}, \texttt{Parametric} rises from $5.63\%$ (trials 1--20) to $14.17\%$ (trials 21--80, $p = 0.0312$), but \texttt{Fixed} also rises from $10.00\%$ to $14.79\%$, leaving the differential trend non-significant ($+3.75\text{ pp}$, $p = 0.4219$).
+
+\begin{table}[htbp]
+\centering
+\caption{Paired 8-seed, 80-trial evaluation ($3{,}200$ graded trials; exact two-sided sign-flip $p$-values across $2^8 = 256$ seed permutations).}
+\label{tab:icv_rev}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccrrl@{}}
+\toprule
+Arm & Trials 1--20 (Kept / $F$) & Trials 21--60 (Kept / $F$) & Trials 61--80 (Kept / $F$) & All 1--80 Kept (\%) & Mean $F$ & Mean $\Delta$NMSE & Paired Contrast (Ret.\ pp, $p$) \\
+\midrule
+Fixed (\texttt{icv\_fixed\_G}) & $16/160$ / $-0.1845$ & $42/320$ / $-0.1562$ & $29/160$ / $-0.0896$ & $87/640$ ($13.59\%$) & $-0.1466$ & $-0.1997$ & Baseline control \\
+Parametric (\texttt{icv\_param\_G\_long}) & $9/160$ / $-0.2340$ & $42/320$ / $-0.1704$ & $26/160$ / $-0.1199$ & $77/640$ ($12.03\%$) & $-0.1737$ & $-0.2954$ & vs.\ Fixed: $-1.56$ ($0.7734$) \\
+Syntactic (\texttt{icv\_syntactic\_G}) & $9/160$ / $-0.1969$ & $39/320$ / $-0.1706$ & $27/160$ / $-0.1248$ & $75/640$ ($11.72\%$) & $-0.1657$ & $-0.3388$ & vs.\ Fixed: $-1.88$ ($0.6250$) \\
+Empirical (\texttt{cov\_aligned}) & $10/160$ / $-0.2116$ & $39/320$ / $-0.1641$ & $21/160$ / $-0.0959$ & $70/640$ ($10.94\%$) & $-0.1590$ & $-0.5589$ & vs.\ Random: $-2.97$ ($0.2813$) \\
+Random (\texttt{icv\_random\_proposal}) & $13/160$ / $-0.1942$ & $46/320$ / $-0.1614$ & $30/160$ / $-0.1071$ & $89/640$ ($13.91\%$) & $-0.1561$ & $-0.5494$ & Isotropic frame control \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Discussion and Conclusion}
+\label{sec:discussion}
+
+Our two models establish complementary halves of autonomous norm-conserving unfolding. The spotlight-automaton construction proves exact reachable topological-dimension growth (Theorem~\ref{thm:reach}), minimal-DFA growth ($G_p \to G_{2p}$), and stage-uniform causal coupling, paid for by built-in shift potential $S$, initial continuum precision $s_0$, and cumulative multi-stage shear sensitivity (\texttt{Experiment A3}). Hybrid ICV operates in standard \texttt{float64} arithmetic without Cantor decoders, achieving machine-precision norm conservation, exact core isolation, analytic polar-sink prevention (Proposition~\ref{prop:lielock}), causally active autonomous state variables, finite-radius natural near-fibers (\texttt{Experiment S1}), and snapshot-verified causal syntactic rule rewriting (\texttt{Experiment S2}). Crucially, \texttt{S2}, \texttt{A1}, and \texttt{A2} show that making $G_t$ causally self-rewriting does not automatically surpass stationary isotropic exploration: because each retained mode alters $J(x)$ non-stationarily and instantaneous residual directions over-target low-activity subspaces, closing the final link of open-endedness---where internal experience improves future generative capability---requires multi-window structural credit assignment and excitation-aware exploration. Finally, Proposition~\ref{prop:nogo1} bounds the supply of fixed-time independent choices rather than deterministic sequential complexity, clarifying that open-ended state-space branching requires open environmental coupling, non-Lipschitz continuum sensitivity, or endogenous physical branching integrated into structural rewriting.
+
+\paragraph{Reproducibility.}
+All code (\texttt{src/}, \texttt{src/astra\_model/}, \texttt{src/revision\_experiments/}), all 42 unit tests (\texttt{tests/}), audit reports (\texttt{docs/}), and SHA-256 verified primary JSONs (\texttt{43b6a45a...}, \texttt{155e47f2...}, \texttt{910e0b84...}) are included in the repository.
 
 \begin{thebibliography}{99}
-\bibitem{benettin1980} Benettin, G., Galgani, L., Giorgilli, A., \& Strelcyn, J.-M. (1980). Lyapunov characteristic exponents for smooth dynamical systems and for Hamiltonian systems. \emph{Meccanica}, 15, 9--30.
-\bibitem{brunton2016sindy} Brunton, S.~L., Proctor, J.~L., \& Kutz, J.~N. (2016a). Discovering governing equations from data by sparse identification of nonlinear dynamical systems. \emph{PNAS}, 113(15), 3932--3937.
-\bibitem{brunton2016koopman} Brunton, S.~L., Brunton, B.~W., Proctor, J.~L., \& Kutz, J.~N. (2016b). Koopman invariant subspaces and finite linear representations of nonlinear dynamical systems for control. \emph{PLOS ONE}, 11(2), e0150171.
-\bibitem{farajtabar2020} Farajtabar, M., Azizan, N., Mott, A., \& Li, A. (2020). Orthogonal gradient descent for continual learning. \emph{AISTATS}, 3762--3773.
-\bibitem{hairer2006} Hairer, E., \& Vilmart, G. (2006). Preprocessed discrete Moser--Veselov algorithm for the rigid body. \emph{J.\ Phys.\ A}, 39(42), 13225--13235.
-\bibitem{koch2007} Koch, O., \& Lubich, C. (2007). Dynamical low-rank approximation. \emph{SIAM J.\ Matrix Anal.\ Appl.}, 29(2), 434--454.
-\bibitem{koopman1931} Koopman, B.~O. (1931). Hamiltonian systems and transformation in Hilbert space. \emph{PNAS}, 17(5), 315--318.
-\bibitem{langan2002} Langan, C.~M. (2002). The Cognitive-Theoretic Model of the Universe: A new kind of reality theory. \emph{PCID}, 1(2--3), 1--55.
-\bibitem{laskar2003} Laskar, J. (2003). Frequency map analysis and quasiperiodic decompositions. \emph{arXiv:math/0305364}.
-\bibitem{rissanen1978} Rissanen, J. (1978). Modeling by shortest data description. \emph{Automatica}, 14(5), 465--471.
-\bibitem{slock1993} Slock, D.~T.~M. (1993). On the convergence behavior of the LMS and the normalized LMS algorithms. \emph{IEEE Trans.\ Signal Process.}, 41(9), 2811--2825.
-\bibitem{takens1981} Takens, F. (1981). Detecting strange attractors in turbulence. \emph{Lecture Notes in Mathematics}, 898, 366--381.
-\bibitem{zeng2019} Zeng, G., Chen, Y., Cui, B., \& Yu, S. (2019). Continual learning of context-dependent processing in neural networks. \emph{Nature Machine Intelligence}, 1(8), 364--372.
+\bibitem{adams2017} A.~M. Adams, H.~Zenil, P.~C.~W. Davies, and S.~I. Walker, ``Formal definitions of unbounded evolution and innovation reveal universal mechanisms for open-ended evolution in dynamical systems,'' \emph{Scientific Reports}, vol.~7, p.~997, 2017.
+\bibitem{banzhaf2016} W.~Banzhaf, B.~Baumgaertner, G.~Beslon, R.~Doursat, J.~A. Foster, B.~McMullin, V.~V. de~Melo, T.~Miconi, L.~Spector, S.~Stepney, and R.~White, ``Defining and simulating open-ended novelty: requirements, guidelines, and challenges,'' \emph{Theory in Biosciences}, vol.~135, no.~3, pp.~131--161, 2016.
+\bibitem{benettin1980} G.~Benettin, L.~Galgani, A.~Giorgilli, and J.-M. Strelcyn, ``Lyapunov characteristic exponents for smooth dynamical systems and for Hamiltonian systems; a method for computing all of them,'' \emph{Meccanica}, vol.~15, pp.~9--30, 1980.
+\bibitem{brunton2016a} S.~L. Brunton, J.~L. Proctor, and J.~N. Kutz, ``Discovering governing equations from data by sparse identification of nonlinear dynamical systems,'' \emph{Proc.\ Natl.\ Acad.\ Sci.\ USA}, vol.~113, no.~15, pp.~3932--3937, 2016.
+\bibitem{brunton2016b} S.~L. Brunton, B.~W. Brunton, J.~L. Proctor, and J.~N. Kutz, ``Koopman invariant subspaces and finite linear representations of nonlinear dynamical systems for control,'' \emph{PLOS ONE}, vol.~11, no.~2, e0150171, 2016.
+\bibitem{ceruti2022} G.~Ceruti, J.~Kusch, and C.~Lubich, ``A rank-adaptive robust integrator for dynamical low-rank approximation,'' \emph{BIT Numerical Mathematics}, vol.~62, pp.~1149--1174, 2022.
+\bibitem{christen2024} P.~Christen, ``System metamodeling of open-ended evolution implemented with self-modifying code,'' \emph{Complex Systems}, vol.~32, no.~4, pp.~353--380, 2024.
+\bibitem{farajtabar2020} M.~Farajtabar, N.~Azizan, A.~Mott, and A.~Li, ``Orthogonal gradient descent for continual learning,'' in \emph{Proc.\ AISTATS}, pp.~3762--3773, 2020.
+\bibitem{hairer2006} E.~Hairer and G.~Vilmart, ``Preprocessed discrete Moser--Veselov algorithm for the rigid body,'' \emph{J.\ Phys.\ A: Math.\ Gen.}, vol.~39, no.~42, pp.~13225--13235, 2006.
+\bibitem{hernandez2018} S.~Hern\'andez-Orozco, F.~Hern\'andez-Quiroz, and H.~Zenil, ``Undecidability and irreducibility conditions for open-ended evolution and emergence,'' \emph{Artificial Life}, vol.~24, no.~1, pp.~56--70, 2018.
+\bibitem{hochman2012} M.~Hochman, \emph{Notes on Ergodic Theory}, Lecture Notes, Hebrew University of Jerusalem, 2012.
+\bibitem{koch2007} O.~Koch and C.~Lubich, ``Dynamical low-rank approximation,'' \emph{SIAM J.\ Matrix Anal.\ Appl.}, vol.~29, no.~2, pp.~434--454, 2007.
+\bibitem{koopman1931} B.~O. Koopman, ``Hamiltonian systems and transformation in Hilbert space,'' \emph{Proc.\ Natl.\ Acad.\ Sci.\ USA}, vol.~17, no.~5, pp.~315--318, 1931.
+\bibitem{koza1995} J.~R. Koza, ``Evolving the architecture of a multi-part program in genetic programming using architecture-altering operations,'' in \emph{Proc.\ IJCAI-95}, pp.~795--803, 1995.
+\bibitem{langan2002} C.~M. Langan, ``The Cognitive-Theoretic Model of the Universe: A new kind of reality theory,'' \emph{Progress in Complexity, Information, and Design}, vol.~1, no.~2--3, pp.~1--55, 2002.
+\bibitem{laskar2003} J.~Laskar, ``Frequency map analysis and quasiperiodic decompositions,'' \emph{arXiv:math/0305364}, 2003.
+\bibitem{rissanen1978} J.~Rissanen, ``Modeling by shortest data description,'' \emph{Automatica}, vol.~14, no.~5, pp.~465--471, 1978.
+\bibitem{slock1993} D.~T.~M. Slock, ``On the convergence behavior of the LMS and the normalized LMS algorithms,'' \emph{IEEE Trans.\ Signal Process.}, vol.~41, no.~9, pp.~2811--2825, 1993.
+\bibitem{stepney2012} S.~Stepney, ``Programming unconventional computers: Dynamics, development, self-reference,'' \emph{Entropy}, vol.~14, no.~10, pp.~1939--1952, 2012.
+\bibitem{takens1981} F.~Takens, ``Detecting strange attractors in turbulence,'' \emph{Lecture Notes in Mathematics}, vol.~898, pp.~366--381, 1981.
+\bibitem{taylor2019} T.~Taylor, ``Evolutionary innovations and where to find them: Routes to open-ended evolution in natural and artificial systems,'' \emph{Artificial Life}, vol.~25, no.~2, pp.~207--224, 2019.
+\bibitem{williams1992} R.~J. Williams, ``Simple statistical gradient-following algorithms for connectionist reinforcement learning,'' \emph{Machine Learning}, vol.~8, no.~3--4, pp.~229--256, 1992.
+\bibitem{zeng2019} G.~Zeng, Y.~Chen, B.~Cui, and S.~Yu, ``Continual learning of context-dependent processing in neural networks,'' \emph{Nature Machine Intelligence}, vol.~1, no.~8, pp.~364--372, 2019.
 \end{thebibliography}
 
 \end{document}

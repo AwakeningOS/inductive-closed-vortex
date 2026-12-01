@@ -2,7 +2,7 @@
 
 Inductive Closed Vortex is a CPU simulation of an autonomous skew flow that can add and prune two-coordinate oscillators. The simulation predicts its own frontier velocity, proposes couplings from its residuals, and evaluates each new pair on held-out samples. A two-dimensional birth oscillator has an invariant trajectory and predictor throughout the evolution.
 
-## Paper Manuscripts
+## Paper Manuscripts (8-Section Major Revision)
 
 - **English Manuscript (Markdown)**: [paper/PAPER_EN.md](paper/PAPER_EN.md)
 - **Japanese Manuscript (日本語論文原稿)**: [paper/PAPER_JA.md](paper/PAPER_JA.md)
@@ -47,3 +47,11 @@ The theoretical monograph [ASTRA_CLOSED_INFINITE_THEORY.md](docs/ASTRA_CLOSED_IN
 PYTHONPATH=. python3 -m unittest tests/test_astra_section6.py -v
 PYTHONPATH=. python3 -m src.astra_model.verify --out results/astra_section6/astra_section6_results.json
 ```
+
+## Peer-Review Revision Experiments (`S1, S2, A1, A2, A3`)
+
+Additional theory-and-empirical experiments implemented in `src/revision_experiments/` (`42/42` total unit tests passing across the repository):
+
+- **Full audit & per-seed tables**: [REVISION_EXPERIMENTS_AUDIT.md](docs/REVISION_EXPERIMENTS_AUDIT.md)
+- **Primary JSON**: [revision_experiments_results.json](results/revision_experiments/revision_experiments_results.json) (SHA-256 `910e0b84bc264e98c33f41068c5e76080af42a0db1a225d6b6e0743d42818f98`)
+- **Checksum manifest**: [SHA256SUMS](results/revision_experiments/SHA256SUMS) (`sha256sum -c results/revision_experiments/SHA256SUMS`)
